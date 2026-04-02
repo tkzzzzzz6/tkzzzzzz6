@@ -4,7 +4,7 @@
 
 <div align="center">
   <a href="mailto:tk2535550189@gmail.com"><img src="https://img.shields.io/badge/Email-tk2535550189%40gmail.com-2c5364?style=for-the-badge&logo=gmail&logoColor=white" alt="Email" /></a>
-  <a href="https://ke-tan.asia/"><img src="https://img.shields.io/badge/Blog-ke--tan.asia-203a43?style=for-the-badge" alt="Blog" /></a>
+  <a href="https://tanke.asia/"><img src="https://img.shields.io/badge/Blog-tanke.asia-203a43?style=for-the-badge" alt="Blog" /></a>
   <a href="https://github.com/tkzzzzzz6/tkzzzzzz6"><img src="https://img.shields.io/badge/Profile_Repo-View-0f2027?style=for-the-badge" alt="Profile Repo" /></a>
 </div>
 
