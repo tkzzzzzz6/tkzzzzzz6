@@ -55,7 +55,7 @@
 
 <div align="center">
   <a href="https://codestats.net/users/tkzzzzzz6" target="_blank" style="text-decoration: none; display: inline-block;">
-    <img src='https://github-readme-stats.hackclub.dev/api/wakatime?username=15679&api_domain=hackatime.hackclub.com&&custom_title=Hackatime+Stats&layout=compact&cache_seconds=0&langs_count=8&theme=holi' alt="Code::Stats History Graph" style="border-radius: 12px; box-shadow: 0 4px 8px rgba(0,0,0,0.2); width: 100%; max-width: 360px;" />
+    <img src='https://github-readme-stats.hackclub.dev/api/wakatime?username=15679&api_domain=hackatime.hackclub.com&theme=blue-green&custom_title=Coding%20Time&layout=compact&cache_seconds=3600&langs_count=9&hide=Other,json,yaml,toml,text' alt="Code::Stats History Graph" style="border-radius: 12px; box-shadow: 0 4px 8px rgba(0,0,0,0.2); width: 100%; max-width: 360px;" />
   </a>
 </div>
 
