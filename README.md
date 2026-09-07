@@ -21,12 +21,6 @@
 - Focus: learning, building, and sharing.
 <!-- - Interests: AI, GameDev, and clean UI. -->
 
-## Activity
-
-<div align="center">
-  <img src="https://github-readme-activity-graph.vercel.app/graph?username=tkzzzzzz6&theme=dracula&hide_border=true&bg_color=0f2027&line=00c6ff&point=0072ff" alt="activity graph" width="98%" />
-</div>
-
 ## Stats
 
 <!-- 右侧：GitHub统计信息 -->
