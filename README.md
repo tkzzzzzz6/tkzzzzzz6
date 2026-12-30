@@ -43,13 +43,13 @@
 
 <div align="center">
   <a href="https://codestats.net/users/tkzzzzzz6">
-    <img src="./assets/codestats.svg" width="560" alt="Code::Stats History Graph" />
+    <img src="./assets/codestats.svg" width="100%" alt="Code::Stats History Graph" />
   </a>
 </div>
 
 <div align="center">
   <a href="https://hackatime.hackclub.com/">
-    <img src="./assets/hackatime.svg" width="560" alt="Hackatime Coding Time" />
+    <img src="./assets/hackatime.svg" width="100%" alt="Hackatime Coding Time" />
   </a>
 </div>
 
