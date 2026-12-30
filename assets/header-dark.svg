@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="148" viewBox="0 0 840 148" role="img" aria-label="Welcome banner">
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+    @keyframes twinkle { 0%, 100% { opacity: 0.25; } 50% { opacity: 0.9; } }
+    .s1 { animation: twinkle 3.6s ease-in-out infinite; }
+    .s2 { animation: twinkle 4.4s ease-in-out 1.1s infinite; }
+    .s3 { animation: twinkle 3.2s ease-in-out 2.0s infinite; }
+  </style>
+  <defs>
+    <clipPath id="card-clip-d">
+      <rect x="0" y="0" width="840" height="148" rx="14"/>
+    </clipPath>
+    <linearGradient id="bg-d" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f2938"/>
+      <stop offset="55%" stop-color="#13384d"/>
+      <stop offset="100%" stop-color="#16455c"/>
+    </linearGradient>
+    <radialGradient id="glow-d1" cx="0.18" cy="0.22" r="0.52">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow-d2" cx="0.84" cy="0.30" r="0.45">
+      <stop offset="0%" stop-color="#34d399" stop-opacity="0.15"/>
+      <stop offset="100%" stop-color="#34d399" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="wave-d1" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0284c7" stop-opacity="0.42"/>
+      <stop offset="50%" stop-color="#22d3ee" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#34d399" stop-opacity="0.30"/>
+    </linearGradient>
+    <linearGradient id="wave-d2" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.28"/>
+      <stop offset="60%" stop-color="#0891b2" stop-opacity="0.26"/>
+      <stop offset="100%" stop-color="#2dd4bf" stop-opacity="0.22"/>
+    </linearGradient>
+  </defs>
+  <g clip-path="url(#card-clip-d)">
+    <rect x="0" y="0" width="840" height="148" fill="url(#bg-d)"/>
+    <rect x="0" y="0" width="840" height="148" fill="url(#glow-d1)"/>
+    <rect x="0" y="0" width="840" height="148" fill="url(#glow-d2)"/>
+
+    <!-- Subtle decorative stars matching chip accents -->
+    <circle class="s1" cx="96" cy="34" r="2.1" fill="#8fd8fa"/>
+    <circle class="s2" cx="152" cy="64" r="1.4" fill="#a5f3fc"/>
+    <circle class="s3" cx="220" cy="28" r="1.6" fill="#6ee7b7"/>
+    <circle class="s2" cx="650" cy="32" r="1.8" fill="#8fd8fa"/>
+    <circle class="s1" cx="718" cy="58" r="1.5" fill="#fde68a"/>
+    <circle class="s3" cx="764" cy="28" r="2.2" fill="#a5f3fc"/>
+    <circle class="s2" cx="60" cy="78" r="1.3" fill="#c4b5fd"/>
+    <circle class="s1" cx="792" cy="80" r="1.4" fill="#6ee7b7"/>
+
+    <!-- Layered smooth ocean waves -->
+    <path d="M0,104 C140,76 280,128 420,102 C560,76 700,120 840,94 L840,148 L0,148 Z" fill="url(#wave-d1)"/>
+    <path d="M0,120 C160,138 300,98 460,118 C610,136 730,100 840,116 L840,148 L0,148 Z" fill="url(#wave-d2)"/>
+    <path d="M0,134 C190,122 360,146 560,131 C680,122 770,138 840,132 L840,148 L0,148 Z" fill="#0d1117" opacity="0.45"/>
+
+    <!-- Main title & crisp palette accent dots -->
+    <text x="420" y="68" text-anchor="middle" font-size="38" font-weight="700" letter-spacing="0.5" fill="#f8fafc">Welcome <tspan fill="#38bdf8">~</tspan></text>
+    <text x="420" y="96" text-anchor="middle" font-size="13" font-weight="500" letter-spacing="0.6" fill="#93c5d9">tkzzzzzz6 · building tools, agents &amp; writing notes</text>
+  </g>
+</svg>
