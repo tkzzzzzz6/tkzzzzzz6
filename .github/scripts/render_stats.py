@@ -1,4 +1,4 @@
-"""Generate dual-mode (light & dark) Code::Stats and Hackatime SVGs from raw API JSON.
+"""Generate borderless dual-mode (light & dark) Code::Stats and Hackatime SVGs from raw API JSON.
 
 Zero third-party dependencies — runs on standard-library Python 3.10+.
 """
@@ -20,72 +20,155 @@ FONT_FAMILY = (
 WIDTH = 840
 HIDE_HACKATIME = {"other", "json", "yaml", "toml", "text"}
 
+# Authentic Lucide 24x24 stroke icon geometry (ISC License)
+ICONS = {
+    "activity": (
+        '<path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0'
+        'L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"/>'
+    ),
+    "clock": '<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',
+    "zap": (
+        '<path d="M15.914 4a1.5 1.5 0 0 0-2.474-1.561l-9 9A1.5 1.5 0 0 0 5.5 14'
+        'h4.002a.5.5 0 0 1 .471.666L8.086 20a1.5 1.5 0 0 0 2.475 1.56l9-9'
+        'A1.5 1.5 0 0 0 18.5 10h-3.997a.5.5 0 0 1-.472-.667z"/>'
+    ),
+    "trending-up": '<path d="M16 7h6v6"/><path d="m22 7-8.5 8.5-5-5L2 17"/>',
+    "calendar": (
+        '<path d="M8 2v3"/><path d="M16 2v3"/>'
+        '<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/>'
+    ),
+    "flame": (
+        '<path d="M12 3q1 4 4 6.5t3 5.5a1 1 0 0 1-14 0 '
+        '5 5 0 0 1 1-3 1 1 0 0 0 5 0c0-2-1.5-3-1.5-5q0-2 2.5-4"/>'
+    ),
+    "chart-column": (
+        '<path d="M3 3v16a2 2 0 0 0 2 2h16"/>'
+        '<path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/>'
+    ),
+    "layers": (
+        '<path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83'
+        'l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"/>'
+        '<path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"/>'
+        '<path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"/>'
+    ),
+}
+
 THEMES = {
     "dark": {
-        "bg": "#0d1c23",
-        "border": "#366273",
-        "divider": "#2c5364",
-        "grid": "#244350",
-        "axis": "#3b6677",
-        "title": "#8ecae6",
-        "text": "#eef6f9",
-        "muted": "#9cb9c6",
-        "pill_bg": "#152c36",
-        "pill_border": "#366273",
-        "heat_empty": "#162b35",
-        "heat_empty_stroke": "#244452",
-        "heat_levels": ["#1f5870", "#2282a6", "#38bdf8", "#a5f3fc"],
-        "track": "#18313c",
-        "track_stroke": "#2b4f5e",
-        "other_bar": "#64748b",
+        "bg": "#101e26",
+        "divider": "#1d333f",
+        "grid": "#1c313d",
+        "axis": "#2b4757",
+        "title": "#f8fafc",
+        "subtitle": "#7d99a8",
+        "icon_badge_bg": "#173444",
+        "icon_badge_fg": "#38bdf8",
+        "text": "#eef5f9",
+        "value": "#dce9f0",
+        "muted": "#7d99a8",
+        "heat_empty": "#192d38",
+        "heat_levels": ["#1e5670", "#2285ab", "#38bdf8", "#a5f3fc"],
+        "track": "#1a2f3a",
+        "other_bar": "#5b7280",
+        "chips": {
+            "blue":   {"bg": "#153244", "fg": "#38bdf8", "label": "#93c5d9"},
+            "green":  {"bg": "#12342c", "fg": "#34d399", "label": "#86cbb6"},
+            "violet": {"bg": "#212945", "fg": "#a78bfa", "label": "#b7bce0"},
+            "amber":  {"bg": "#362714", "fg": "#fbbf24", "label": "#dec48b"},
+        },
         "series": [
-            "#60a5fa",  # Markdown - sky blue
-            "#22d3ee",  # C++ - bright cyan
-            "#facc15",  # Python - vivid yellow
-            "#a78bfa",  # TeX / Plain text - violet
-            "#fb923c",  # JavaScript / LaTeX - orange
-            "#4ade80",  # Shell / Zsh - mint green
-            "#f472b6",  # C# / ssh_config - pink
-            "#fbbf24",  # SQL / JSON - amber
-            "#2dd4bf",  # Go / Ignore - teal
-            "#fb7185",  # TypeScript / scminput - coral
+            "#60a5fa",  # 0: Markdown - sky blue
+            "#22d3ee",  # 1: C++ - bright cyan
+            "#facc15",  # 2: Python - vivid yellow
+            "#a78bfa",  # 3: TeX / Plain text - violet
+            "#fb923c",  # 4: JavaScript / LaTeX - orange
+            "#34d399",  # 5: Shell / Zsh - emerald
+            "#c084fc",  # 6: C# / ssh_config - purple
+            "#a3e635",  # 7: SQL / JSON - lime
+            "#2dd4bf",  # 8: Go / Ignore - teal
+            "#fb7185",  # 9: TypeScript / scminput - coral
         ],
     },
     "light": {
-        "bg": "#f8fbfd",
-        "border": "#8aa8b6",
-        "divider": "#adc3ce",
-        "grid": "#cad9e0",
-        "axis": "#8aa8b6",
-        "title": "#0e516b",
-        "text": "#0f2027",
-        "muted": "#455e6a",
-        "pill_bg": "#e7f1f6",
-        "pill_border": "#8aa8b6",
-        "heat_empty": "#e7eff3",
-        "heat_empty_stroke": "#c4d5de",
+        "bg": "#f4f8fa",
+        "divider": "#dce7ed",
+        "grid": "#dde8ee",
+        "axis": "#bacbd5",
+        "title": "#0f172a",
+        "subtitle": "#64748b",
+        "icon_badge_bg": "#dff0f8",
+        "icon_badge_fg": "#0284c7",
+        "text": "#0f172a",
+        "value": "#1e293b",
+        "muted": "#64748b",
+        "heat_empty": "#e3ecf1",
         "heat_levels": ["#bae6fd", "#38bdf8", "#0284c7", "#0c4a6e"],
-        "track": "#e2ecf1",
-        "track_stroke": "#b2c7d1",
+        "track": "#e0e9ef",
         "other_bar": "#64748b",
+        "chips": {
+            "blue":   {"bg": "#e0f2fe", "fg": "#0369a1", "label": "#3b6e8c"},
+            "green":  {"bg": "#dcfce7", "fg": "#15803d", "label": "#3b7653"},
+            "violet": {"bg": "#ede9fe", "fg": "#6d28d9", "label": "#6b5598"},
+            "amber":  {"bg": "#fef3c7", "fg": "#b45309", "label": "#8a602a"},
+        },
         "series": [
-            "#2563eb",  # Markdown - royal blue
-            "#0891b2",  # C++ - ocean cyan
-            "#ca8a04",  # Python - goldenrod
-            "#7c3aed",  # TeX / Plain text - purple
-            "#ea580c",  # JavaScript / LaTeX - orange
-            "#16a34a",  # Shell / Zsh - green
-            "#db2777",  # C# / ssh_config - rose
-            "#d97706",  # SQL / JSON - amber
-            "#0d9488",  # Go / Ignore - deep teal
-            "#e11d48",  # TypeScript / scminput - crimson
+            "#2563eb",  # 0: Markdown - royal blue
+            "#0891b2",  # 1: C++ - ocean cyan
+            "#ca8a04",  # 2: Python - goldenrod
+            "#7c3aed",  # 3: TeX / Plain text - purple
+            "#ea580c",  # 4: JavaScript / LaTeX - orange
+            "#16a34a",  # 5: Shell / Zsh - emerald
+            "#a21caf",  # 6: C# / ssh_config - magenta purple
+            "#65a30d",  # 7: SQL / JSON - lime green
+            "#0d9488",  # 8: Go / Ignore - deep teal
+            "#e11d48",  # 9: TypeScript / scminput - crimson coral
         ],
     },
+}
+
+LANG_COLOR_INDEX = {
+    "markdown": 0,
+    "c++": 1,
+    "python": 2,
+    "tex": 3,
+    "javascript": 4,
+    "shell": 5,
+    "terminal (zsh)": 5,
+    "c#": 6,
+    "sql": 7,
+    "go": 8,
+    "typescript": 9,
+    "plain text": 3,
+    "scminput": 9,
+    "ssh_config": 6,
+    "latex": 4,
+    "json": 7,
+    "gitignore": 8,
+    "ignore": 8,
 }
 
 
 def esc(text: str) -> str:
     return html.escape(str(text), quote=True)
+
+
+def render_icon(name: str, x: float, y: float, size: float, color: str, stroke_width: float = 2.0) -> str:
+    scale = size / 24.0
+    return (
+        f'<g transform="translate({x:.2f},{y:.2f}) scale({scale:.4f})" '
+        f'fill="none" stroke="{color}" stroke-width="{stroke_width}" '
+        f'stroke-linecap="round" stroke-linejoin="round">{ICONS[name]}</g>'
+    )
+
+
+def pick_lang_color(name: str, fallback_idx: int, theme: dict) -> str:
+    if name == "Others":
+        return theme["other_bar"]
+    palette = theme["series"]
+    key = name.strip().lower()
+    if key in LANG_COLOR_INDEX:
+        return palette[LANG_COLOR_INDEX[key] % len(palette)]
+    return palette[fallback_idx % len(palette)]
 
 
 def nice_ceil(value: int) -> int:
@@ -143,7 +226,8 @@ def heat_level(xp: int, thresholds: list[int]) -> int:
     return 4
 
 
-def estimate_text_width(text: str, font_size: float = 11.0) -> float:
+def estimate_text_width(text: str, font_size: float = 11.0, bold: bool = False) -> float:
+    mul = 1.05 if bold else 1.0
     total = 0.0
     for ch in text:
         if ord(ch) > 127:
@@ -156,39 +240,7 @@ def estimate_text_width(text: str, font_size: float = 11.0) -> float:
             total += font_size * 0.64
         else:
             total += font_size * 0.53
-    return total
-
-
-LANG_COLOR_INDEX = {
-    "markdown": 0,
-    "c++": 1,
-    "python": 2,
-    "tex": 3,
-    "javascript": 4,
-    "shell": 5,
-    "terminal (zsh)": 5,
-    "c#": 6,
-    "sql": 7,
-    "go": 8,
-    "typescript": 9,
-    "plain text": 3,
-    "scminput": 9,
-    "ssh_config": 6,
-    "latex": 4,
-    "json": 7,
-    "gitignore": 8,
-    "ignore": 8,
-}
-
-
-def pick_lang_color(name: str, fallback_idx: int, theme: dict) -> str:
-    if name == "Others":
-        return theme["other_bar"]
-    palette = theme["series"]
-    key = name.strip().lower()
-    if key in LANG_COLOR_INDEX:
-        return palette[LANG_COLOR_INDEX[key] % len(palette)]
-    return palette[fallback_idx % len(palette)]
+    return total * mul
 
 
 def validate_svg(svg: str, path: Path) -> None:
@@ -197,17 +249,47 @@ def validate_svg(svg: str, path: Path) -> None:
         raise ValueError(f"{path}: root element is not <svg>")
 
 
-def render_pill(x_right: float, y: float, text: str, theme: dict) -> tuple[str, float]:
-    tw = estimate_text_width(text, 11.0)
-    pw = tw + 18.0
-    x = x_right - pw
+def render_chip(
+    x_right: float,
+    y: float,
+    icon_name: str,
+    value_text: str,
+    label_text: str,
+    tone: str,
+    theme: dict,
+) -> tuple[str, float]:
+    chip = theme["chips"][tone]
+    icon_sz = 12.0
+    pad_l = 9.0
+    pad_r = 10.0
+    gap = 5.0
+    val_w = estimate_text_width(value_text, 11.0, bold=True)
+    lbl_w = estimate_text_width(label_text, 10.5, bold=False) if label_text else 0.0
+    lbl_gap = 3.5 if label_text else 0.0
+    cw = pad_l + icon_sz + gap + val_w + lbl_gap + lbl_w + pad_r
+    x = x_right - cw
+    text_x = x + pad_l + icon_sz + gap
+    label_span = (
+        f'<tspan dx="3.5" font-size="10.5" font-weight="500" fill="{chip["label"]}">'
+        f'{esc(label_text)}</tspan>'
+        if label_text
+        else ""
+    )
     markup = (
-        f'<rect x="{x:.1f}" y="{y:.1f}" width="{pw:.1f}" height="22" rx="11" '
-        f'fill="{theme["pill_bg"]}" stroke="{theme["pill_border"]}" stroke-width="1.4"/>'
-        f'<text x="{x + pw / 2:.1f}" y="{y + 15:.1f}" text-anchor="middle" '
-        f'font-size="11" font-weight="600" fill="{theme["text"]}">{esc(text)}</text>'
+        f'<rect x="{x:.1f}" y="{y:.1f}" width="{cw:.1f}" height="24" rx="12" fill="{chip["bg"]}"/>'
+        f'{render_icon(icon_name, x + pad_l, y + (24 - icon_sz) / 2, icon_sz, chip["fg"], stroke_width=2.2)}'
+        f'<text x="{text_x:.1f}" y="{y + 15.8:.1f}" font-size="11">'
+        f'<tspan font-weight="700" fill="{chip["fg"]}">{esc(value_text)}</tspan>'
+        f'{label_span}</text>'
     )
     return markup, x - 8.0
+
+
+def render_header_badge(x: float, y: float, icon_name: str, theme: dict) -> str:
+    return (
+        f'<rect x="{x:.1f}" y="{y:.1f}" width="28" height="28" rx="8" fill="{theme["icon_badge_bg"]}"/>'
+        f'{render_icon(icon_name, x + 6, y + 6, 16, theme["icon_badge_fg"], stroke_width=2.1)}'
+    )
 
 
 def render_codestats_svg(
@@ -218,17 +300,15 @@ def render_codestats_svg(
     history_days: int = 30,
     max_languages: int = 8,
 ) -> str:
-    height = 368
+    height = 376
     pad_x = 26
-    inner_w = WIDTH - pad_x * 2  # 788
 
-    # 365-day daily XP map
     raw_dates: dict[str, int] = {
         k: int(v) for k, v in (user_data.get("dates") or {}).items()
     }
     total_xp = int(user_data.get("total_xp") or 0)
 
-    # Build 53-week Monday-first heatmap ending on today's week
+    # 53-week Monday-first heatmap
     monday_this_week = today - timedelta(days=today.weekday())
     grid_start = monday_this_week - timedelta(weeks=52)
     heat_values: list[int] = []
@@ -245,7 +325,7 @@ def render_codestats_svg(
                 active_days_365 += 1
     thresholds = compute_heat_thresholds(heat_values)
 
-    # 30-day per-language XP rows from GraphQL
+    # 30-day per-language XP
     rows = (
         gql_data.get("data", {})
         .get("profile", {})
@@ -280,37 +360,36 @@ def render_codestats_svg(
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{WIDTH}" height="{height}" '
         f'viewBox="0 0 {WIDTH} {height}" role="img" aria-label="Code::Stats activity">',
         f'<style>text {{ font-family: {FONT_FAMILY}; }}</style>',
-        f'<rect x="1" y="1" width="{WIDTH - 2}" height="{height - 2}" rx="10" '
-        f'fill="{theme["bg"]}" stroke="{theme["border"]}" stroke-width="2"/>',
+        f'<rect x="0" y="0" width="{WIDTH}" height="{height}" rx="12" fill="{theme["bg"]}"/>',
     ]
 
-    # Header
+    # Header with icon badge + semantic chips
+    parts.append(render_header_badge(pad_x, 16, "activity", theme))
     parts.append(
-        f'<text x="{pad_x}" y="31" font-size="16" font-weight="700" '
+        f'<text x="{pad_x + 37}" y="29" font-size="15.5" font-weight="700" '
         f'fill="{theme["title"]}">Code::Stats</text>'
-        f'<text x="{pad_x + 96}" y="31" font-size="11.5" '
-        f'fill="{theme["muted"]}">365-day activity &amp; 30-day languages</text>'
+        f'<text x="{pad_x + 37}" y="43" font-size="10.5" '
+        f'fill="{theme["subtitle"]}">365-day activity · 30-day languages</text>'
     )
     cursor_x = float(WIDTH - pad_x)
-    for pill_text in (
-        f"{active_days_365} active days",
-        f"30d +{xp_30d:,} XP",
-        f"Total {total_xp:,} XP",
+    for icon_name, val, lbl, tone in (
+        ("calendar", f"{active_days_365}", "active days", "violet"),
+        ("trending-up", f"+{xp_30d:,}", "30d XP", "green"),
+        ("zap", f"{total_xp:,}", "total XP", "blue"),
     ):
-        markup, cursor_x = render_pill(cursor_x, 14, pill_text, theme)
+        markup, cursor_x = render_chip(cursor_x, 18, icon_name, val, lbl, tone, theme)
         parts.append(markup)
 
-    # Heatmap section (53 cols x 7 rows), flush right with WIDTH - pad_x
+    # Heatmap section flush right with WIDTH - pad_x
     hm_label_w = 34
     gap = 2.8
     hm_x = float(pad_x + hm_label_w)
     avail_hm_w = float(WIDTH - pad_x) - hm_x
     cell = (avail_hm_w - 52 * gap) / 53.0
     step = cell + gap
-    hm_w = 53 * cell + 52 * gap
-    hm_y = 66
+    hm_y = 74
 
-    # Month labels above heatmap
+    # Month labels
     last_label_col = -4
     for col in range(53):
         col_date = grid_start + timedelta(days=col * 7)
@@ -319,12 +398,12 @@ def render_codestats_svg(
             if d.day == 1 and d <= today and (col - last_label_col) >= 3:
                 parts.append(
                     f'<text x="{hm_x + col * step:.1f}" y="{hm_y - 7}" '
-                    f'font-size="10" fill="{theme["muted"]}">{d.strftime("%b")}</text>'
+                    f'font-size="10" font-weight="500" fill="{theme["muted"]}">{d.strftime("%b")}</text>'
                 )
                 last_label_col = col
                 break
 
-    # Weekday labels (Mon, Wed, Fri)
+    # Weekday labels
     for row_idx, label in ((0, "Mon"), (2, "Wed"), (4, "Fri")):
         ly = hm_y + row_idx * step + cell * 0.80
         parts.append(
@@ -332,7 +411,7 @@ def render_codestats_svg(
             f'font-size="9.5" fill="{theme["muted"]}">{label}</text>'
         )
 
-    # Heatmap cells
+    # Clean borderless heatmap cells
     for col in range(53):
         for row_idx in range(7):
             d = grid_start + timedelta(days=col * 7 + row_idx)
@@ -343,13 +422,12 @@ def render_codestats_svg(
             fill = theme["heat_empty"] if lvl == 0 else theme["heat_levels"][lvl - 1]
             cx = hm_x + col * step
             cy = hm_y + row_idx * step
-            stroke_attr = f' stroke="{theme["heat_empty_stroke"]}" stroke-width="0.7"' if lvl == 0 else ""
             parts.append(
                 f'<rect x="{cx:.1f}" y="{cy:.1f}" width="{cell:.1f}" height="{cell:.1f}" '
-                f'rx="2.3" fill="{fill}"{stroke_attr}><title>{d.isoformat()}: {xp:,} XP</title></rect>'
+                f'rx="2.4" fill="{fill}"><title>{d.isoformat()}: {xp:,} XP</title></rect>'
             )
 
-    # Subtle Less/More legend flush right at WIDTH - pad_x
+    # Less/More legend flush right at WIDTH - pad_x
     lg_y = hm_y + 7 * step + 4
     more_x = float(WIDTH - pad_x)
     more_w = estimate_text_width("More", 9.5)
@@ -359,32 +437,31 @@ def render_codestats_svg(
         f'<text x="{lg_x - 5:.1f}" y="{lg_y + 8.5:.1f}" text-anchor="end" '
         f'font-size="9.5" fill="{theme["muted"]}">Less</text>'
     )
-    swatches = [theme["heat_empty"], *theme["heat_levels"]]
-    for i, fill in enumerate(swatches):
-        sw_stroke = f' stroke="{theme["heat_empty_stroke"]}" stroke-width="0.7"' if i == 0 else ""
+    for i, fill in enumerate([theme["heat_empty"], *theme["heat_levels"]]):
         parts.append(
             f'<rect x="{lg_x + i * 13:.1f}" y="{lg_y:.1f}" width="10" height="10" '
-            f'rx="2" fill="{fill}"{sw_stroke}/>'
+            f'rx="2.2" fill="{fill}"/>'
         )
     parts.append(
         f'<text x="{more_x:.1f}" y="{lg_y + 8.5:.1f}" text-anchor="end" '
         f'font-size="9.5" fill="{theme["muted"]}">More</text>'
     )
 
-    # Divider between heatmap and bar chart
+    # Subtle hairline divider
     parts.append(
-        f'<line x1="{pad_x}" y1="184" x2="{WIDTH - pad_x}" y2="184" '
-        f'stroke="{theme["divider"]}" stroke-width="1.5"/>'
+        f'<line x1="{pad_x}" y1="193" x2="{WIDTH - pad_x}" y2="193" '
+        f'stroke="{theme["divider"]}" stroke-width="1"/>'
     )
 
-    # 30-day stacked bar chart section
+    # 30-day stacked bar section header with icon
     parts.append(
-        f'<text x="{pad_x}" y="204" font-size="11.5" font-weight="600" '
+        render_icon("layers", pad_x, 203.5, 13, theme["icon_badge_fg"], stroke_width=2.1)
+        + f'<text x="{pad_x + 19}" y="214" font-size="11.5" font-weight="600" '
         f'fill="{theme["text"]}">Last 30 days by language</text>'
     )
 
     chart_x = pad_x + 42
-    chart_y = 216
+    chart_y = 225
     chart_w = WIDTH - pad_x - chart_x
     chart_h = 92
 
@@ -393,26 +470,23 @@ def render_codestats_svg(
     ] if series else [0] * history_days
     y_max = nice_ceil(max(day_sums, default=0))
 
-    # Y gridlines & ticks (0, 50%, 100%)
+    # Y gridlines & ticks
     for frac in (0.0, 0.5, 1.0):
         gy = chart_y + chart_h * (1.0 - frac)
         val = int(round(y_max * frac))
-        label = f"{val:,}"
         dash = ' stroke-dasharray="3 3"' if frac > 0 else ""
         line_col = theme["grid"] if frac > 0 else theme["axis"]
-        line_w = "1.1" if frac > 0 else "1.5"
         parts.append(
             f'<line x1="{chart_x}" y1="{gy:.1f}" x2="{chart_x + chart_w}" y2="{gy:.1f}" '
-            f'stroke="{line_col}" stroke-width="{line_w}"{dash}/>'
+            f'stroke="{line_col}" stroke-width="1"{dash}/>'
             f'<text x="{chart_x - 7}" y="{gy + 3.5:.1f}" text-anchor="end" '
-            f'font-size="9.5" font-weight="500" fill="{theme["muted"]}">{label}</text>'
+            f'font-size="9.5" fill="{theme["muted"]}">{val:,}</text>'
         )
 
     # Stacked bars
     slot_w = chart_w / history_days
     bar_w = max(4.0, slot_w * 0.68)
     bar_offset = (slot_w - bar_w) / 2
-    palette = theme["series"]
 
     for i in range(history_days):
         bx = chart_x + i * slot_w + bar_offset
@@ -443,7 +517,7 @@ def render_codestats_svg(
                     f'<title>{bar_dates[i].isoformat()} · {esc(name)}: {xp:,} XP</title></rect>'
                 )
 
-    # X-axis ticks (every 5 days + last day)
+    # X-axis ticks
     tick_indices = list(range(0, history_days, 5))
     if (history_days - 1) - tick_indices[-1] >= 3:
         tick_indices.append(history_days - 1)
@@ -457,9 +531,9 @@ def render_codestats_svg(
             f'font-size="9.5" fill="{theme["muted"]}">{label}</text>'
         )
 
-    # Horizontal wrapped legend strip at bottom
+    # Legend strip
     leg_x = float(pad_x)
-    leg_y = 344.0
+    leg_y = 353.0
     max_x = float(WIDTH - pad_x)
     for idx, (name, _) in enumerate(series):
         color = pick_lang_color(name, idx, theme)
@@ -469,8 +543,8 @@ def render_codestats_svg(
             leg_y += 16.0
         parts.append(
             f'<circle cx="{leg_x + 4:.1f}" cy="{leg_y - 3.5:.1f}" r="4" fill="{color}"/>'
-            f'<text x="{leg_x + 12:.1f}" y="{leg_y:.1f}" font-size="10.5" '
-            f'fill="{theme["text"]}">{esc(name)}</text>'
+            f'<text x="{leg_x + 12:.1f}" y="{leg_y:.1f}" font-size="10.5" font-weight="500" '
+            f'fill="{theme["value"]}">{esc(name)}</text>'
         )
         leg_x += item_w
 
@@ -483,7 +557,7 @@ def render_hackatime_svg(
     theme: dict,
     langs_count: int = 9,
 ) -> str:
-    height = 214
+    height = 222
     pad_x = 26
     inner_w = WIDTH - pad_x * 2  # 788
 
@@ -499,41 +573,39 @@ def render_hackatime_svg(
     ]
     filtered_total = sum(float(l.get("total_seconds") or 0) for l in filtered)
     top_langs = filtered[:langs_count]
-    palette = theme["series"]
 
     parts: list[str] = [
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{WIDTH}" height="{height}" '
         f'viewBox="0 0 {WIDTH} {height}" role="img" aria-label="Hackatime coding time">',
         f'<style>text {{ font-family: {FONT_FAMILY}; }}</style>',
         f'<defs><clipPath id="ht-bar-clip">'
-        f'<rect x="{pad_x}" y="54" width="{inner_w}" height="10" rx="5"/>'
+        f'<rect x="{pad_x}" y="60" width="{inner_w}" height="10" rx="5"/>'
         f'</clipPath></defs>',
-        f'<rect x="1" y="1" width="{WIDTH - 2}" height="{height - 2}" rx="10" '
-        f'fill="{theme["bg"]}" stroke="{theme["border"]}" stroke-width="2"/>',
+        f'<rect x="0" y="0" width="{WIDTH}" height="{height}" rx="12" fill="{theme["bg"]}"/>',
     ]
 
-    # Header
+    # Header with icon badge + semantic chips
+    parts.append(render_header_badge(pad_x, 16, "clock", theme))
     parts.append(
-        f'<text x="{pad_x}" y="31" font-size="16" font-weight="700" '
+        f'<text x="{pad_x + 37}" y="29" font-size="15.5" font-weight="700" '
         f'fill="{theme["title"]}">Coding Time</text>'
-        f'<text x="{pad_x + 105}" y="31" font-size="11.5" '
-        f'fill="{theme["muted"]}">Hackatime · All Time</text>'
+        f'<text x="{pad_x + 37}" y="43" font-size="10.5" '
+        f'fill="{theme["subtitle"]}">Hackatime · All Time</text>'
     )
-    pills = []
+    chips = []
     if isinstance(streak, int) and streak > 0:
-        pills.append(f"{streak}d streak")
+        chips.append(("flame", f"{streak}d", "streak", "amber"))
     if daily_avg_sec > 0:
-        pills.append(f"{format_duration(daily_avg_sec)} / day")
-    pills.append(f"{format_duration(total_seconds)} total")
+        chips.append(("chart-column", format_duration(daily_avg_sec), "/ day", "green"))
+    chips.append(("clock", format_duration(total_seconds), "total", "blue"))
     cursor_x = float(WIDTH - pad_x)
-    for pill_text in pills:
-        markup, cursor_x = render_pill(cursor_x, 14, pill_text, theme)
+    for icon_name, val, lbl, tone in chips:
+        markup, cursor_x = render_chip(cursor_x, 18, icon_name, val, lbl, tone, theme)
         parts.append(markup)
 
-    # Full-width rounded stacked proportion bar with crisp border
+    # Borderless rounded stacked proportion bar
     parts.append(
-        f'<rect x="{pad_x}" y="54" width="{inner_w}" height="10" rx="5" '
-        f'fill="{theme["track"]}" stroke="{theme["track_stroke"]}" stroke-width="1"/>'
+        f'<rect x="{pad_x}" y="60" width="{inner_w}" height="10" rx="5" fill="{theme["track"]}"/>'
     )
     if filtered_total > 0:
         bar_parts = ['<g clip-path="url(#ht-bar-clip)">']
@@ -543,7 +615,7 @@ def render_hackatime_svg(
             sw = (sec / filtered_total) * inner_w
             color = pick_lang_color(str(lang.get("name") or ""), idx, theme)
             bar_parts.append(
-                f'<rect x="{bx:.2f}" y="54" width="{max(sw - 1.0, 0.5):.2f}" '
+                f'<rect x="{bx:.2f}" y="60" width="{max(sw - 1.2, 0.5):.2f}" '
                 f'height="10" fill="{color}">'
                 f'<title>{esc(lang.get("name", ""))}: {format_duration(sec)}</title></rect>'
             )
@@ -551,19 +623,19 @@ def render_hackatime_svg(
         remaining = pad_x + inner_w - bx
         if remaining > 0.5:
             bar_parts.append(
-                f'<rect x="{bx:.2f}" y="54" width="{remaining:.2f}" '
+                f'<rect x="{bx:.2f}" y="60" width="{remaining:.2f}" '
                 f'height="10" fill="{theme["other_bar"]}">'
                 f'<title>Other languages</title></rect>'
             )
         bar_parts.append("</g>")
         parts.append("".join(bar_parts))
 
-    # 3-column x 3-row language breakdown grid
+    # 3x3 language breakdown grid with strong text hierarchy (name / duration / percent)
     cols = 3
     col_gap = 28
     col_w = (inner_w - col_gap * (cols - 1)) / cols
-    row_start_y = 92
-    row_step_y = 38
+    row_start_y = 99
+    row_step_y = 39
     max_lang_sec = max((float(l.get("total_seconds") or 0) for l in top_langs), default=1.0)
 
     for idx, lang in enumerate(top_langs):
@@ -579,15 +651,17 @@ def render_hackatime_svg(
         mini_w = (sec / max_lang_sec) * col_w if max_lang_sec > 0 else 0.0
 
         parts.append(
-            f'<circle cx="{x + 4:.1f}" cy="{y - 3.5:.1f}" r="4" fill="{color}"/>'
+            f'<circle cx="{x + 4:.1f}" cy="{y - 3.5:.1f}" r="4.2" fill="{color}"/>'
             f'<text x="{x + 14:.1f}" y="{y:.1f}" font-size="12" font-weight="600" '
             f'fill="{theme["text"]}">{esc(name)}</text>'
-            f'<text x="{x + col_w:.1f}" y="{y:.1f}" text-anchor="end" font-size="11" '
-            f'fill="{theme["muted"]}">{esc(dur)} · {pct:.1f}%</text>'
-            f'<rect x="{x:.1f}" y="{y + 8:.1f}" width="{col_w:.1f}" height="6" '
-            f'rx="3" fill="{theme["track"]}" stroke="{theme["track_stroke"]}" stroke-width="0.9"/>'
-            f'<rect x="{x:.1f}" y="{y + 8:.1f}" width="{max(mini_w, 3.0):.1f}" height="6" '
-            f'rx="3" fill="{color}"/>'
+            f'<text x="{x + col_w:.1f}" y="{y:.1f}" text-anchor="end">'
+            f'<tspan font-size="11" font-weight="600" fill="{theme["value"]}">{esc(dur)}</tspan>'
+            f'<tspan dx="5" font-size="10" font-weight="500" fill="{theme["muted"]}">{pct:.1f}%</tspan>'
+            f'</text>'
+            f'<rect x="{x:.1f}" y="{y + 8:.1f}" width="{col_w:.1f}" height="5.5" '
+            f'rx="2.75" fill="{theme["track"]}"/>'
+            f'<rect x="{x:.1f}" y="{y + 8:.1f}" width="{max(mini_w, 3.0):.1f}" height="5.5" '
+            f'rx="2.75" fill="{color}"/>'
         )
 
     parts.append("</svg>")
