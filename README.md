@@ -8,8 +8,6 @@ My name is **Ke Tan** (`tkzzzzzz6`). I'm a computer science student in Sichuan, 
 -   <img src="./assets/icons/projects.svg" width="16" height="16" alt="Projects" /> [pvman](https://github.com/tkzzzzzz6/pvman) / [ccfddl-tui-rs](https://github.com/tkzzzzzz6/ccfddl-tui-rs) / [Ariadnian-agent](https://github.com/tkzzzzzz6/Ariadnian-agent) / [algo-notebook](https://github.com/tkzzzzzz6/algo-notebook)
 -   <img src="./assets/icons/blog.svg" width="16" height="16" alt="Blog" /> Blog: [tanke.asia](https://tanke.asia/)
 -   <img src="./assets/icons/email.svg" width="16" height="16" alt="Email" /> Email: [tk2535550189@gmail.com](mailto:tk2535550189@gmail.com)
--   <img src="./assets/icons/wechat.svg" width="16" height="16" alt="WeChat" /> WeChat: `ttk_1012`
--   <img src="./assets/icons/birthday.svg" width="16" height="16" alt="Birthday" /> 2004-12-09
 
 ---
 
