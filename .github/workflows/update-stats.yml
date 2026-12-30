@@ -18,32 +18,29 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - name: Fetch SVG cards
+      - name: Render stats SVGs from raw APIs
         run: |
-          mkdir -p assets
+          tmp_dir="$(mktemp -d)"
+          trap 'rm -rf "$tmp_dir"' EXIT
 
-          fetch_svg() {
-            url="$1"
-            out="$2"
-            viewbox="${3:-}"
-            tmp="$(mktemp)"
-            if curl -fsSL --retry 3 --retry-delay 5 --max-time 60 "$url" -o "$tmp" \
-               && python3 -c 'import re,sys,xml.etree.ElementTree as ET; p,vb=sys.argv[1],sys.argv[2]; s=open(p,encoding="utf-8").read(); r=ET.fromstring(s); assert r.tag.endswith("svg"); s2=re.sub(r"<svg(?=\s)",f"<svg viewBox=\"{vb}\"",s,count=1) if (vb and "viewBox" not in r.attrib) else s; s2!=s and open(p,"w",encoding="utf-8").write(s2)' "$tmp" "$viewbox"; then
-              mv "$tmp" "$out"
-            else
-              echo "Skip updating $out (fetch failed or invalid SVG)"
-              rm -f "$tmp"
-            fi
-          }
+          since_date="$(python3 -c 'from datetime import datetime,timedelta,timezone; print((datetime.now(timezone(timedelta(hours=8))).date()-timedelta(days=35)).isoformat())')"
+          gql_body="$(python3 -c 'import json,sys; print(json.dumps({"query": f"{{ profile(username: \"tkzzzzzz6\") {{ dayLanguageXps(since: \"{sys.argv[1]}\") {{ date language xp }} }} }}"}))' "$since_date")"
 
-          fetch_svg \
-            'https://codestats-readme.wegfan.cn/history-graph/tkzzzzzz6?width=840&height=240&timezone=08:00&history_days=30&max_languages=9&language_colors=%5B%228ecae6%22,%22219ebc%22,%2200b4d8%22,%2248cae4%22,%2290e0ef%22,%22ffd166%22,%22f4d35e%22,%22a3e635%22,%2234d399%22,%22fb7185%22%5D&bg_color=0f2027&text_color=e6f1f5&grid_color=203a43' \
-            'assets/codestats.svg' \
-            '0 0 840 240'
-
-          fetch_svg \
-            'https://github-readme-stats.hackclub.dev/api/wakatime?username=15679&api_domain=hackatime.hackclub.com&theme=blue-green&bg_color=0f2027&title_color=8ecae6&text_color=e6f1f5&hide_border=true&custom_title=Coding%20Time&layout=compact&cache_seconds=3600&langs_count=9&hide=Other,json,yaml,toml,text' \
-            'assets/hackatime.svg'
+          if curl -fsSL --retry 3 --retry-delay 5 --max-time 60 \
+               'https://codestats.net/api/users/tkzzzzzz6' -o "$tmp_dir/cs_user.json" \
+             && curl -fsSL --retry 3 --retry-delay 5 --max-time 60 \
+               -X POST -H 'Content-Type: application/json' -d "$gql_body" \
+               'https://codestats.net/profile-graph' -o "$tmp_dir/cs_graph.json" \
+             && curl -fsSL --retry 3 --retry-delay 5 --max-time 60 \
+               'https://hackatime.hackclub.com/api/v1/users/15679/stats' -o "$tmp_dir/hackatime.json"; then
+            python3 .github/scripts/render_stats.py \
+              --codestats-user "$tmp_dir/cs_user.json" \
+              --codestats-graph "$tmp_dir/cs_graph.json" \
+              --hackatime "$tmp_dir/hackatime.json" \
+              --out-dir assets || echo "Skip updating stats SVGs (render failed)"
+          else
+            echo "Skip updating stats SVGs (API fetch failed)"
+          fi
 
       - name: Sync latest blog posts
         run: |

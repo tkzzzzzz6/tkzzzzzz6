@@ -36,13 +36,19 @@ My name is **Ke Tan** (`tkzzzzzz6`). I'm a computer science student from Sichuan
 
 <div align="center">
   <a href="https://codestats.net/users/tkzzzzzz6">
-    <img src="./assets/codestats.svg" width="100%" alt="Code::Stats History Graph" />
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/codestats-dark.svg">
+      <img src="./assets/codestats-light.svg" width="100%" alt="Code::Stats Activity &amp; Languages" />
+    </picture>
   </a>
 </div>
 
 <div align="center">
   <a href="https://hackatime.hackclub.com/">
-    <img src="./assets/hackatime.svg" width="100%" alt="Hackatime Coding Time" />
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/hackatime-dark.svg">
+      <img src="./assets/hackatime-light.svg" width="100%" alt="Hackatime Coding Time" />
+    </picture>
   </a>
 </div>
 
