@@ -2,12 +2,19 @@
   <img src="https://capsule-render.vercel.app/api?type=waving&color=0:0f2027,50:203a43,100:2c5364&height=160&section=header&text=Welcome++%E1%90%95%29%20%E2%B8%9D&fontColor=ffffff&fontSize=38&animation=twinkling" alt="header" />
 </div>
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/rin-dark.png">
+  <img align="right" width="135" src="./assets/rin-light.png" alt="Rin Shima greeting" />
+</picture>
+
 My name is **Ke Tan** (`tkzzzzzz6`). I'm a computer science student from Sichuan, China.
 
 -   <a href="#coding-stats"><img src="./assets/icons/code.svg" width="16" height="16" alt="Languages" /></a> C++ / Python / Go / Rust / C# / TypeScript
 -   <a href="https://github.com/tkzzzzzz6?tab=repositories"><img src="./assets/icons/projects.svg" width="16" height="16" alt="Projects" /></a> [pvman](https://github.com/tkzzzzzz6/pvman) / [ccfddl-tui-rs](https://github.com/tkzzzzzz6/ccfddl-tui-rs) / [Ariadnian-agent](https://github.com/tkzzzzzz6/Ariadnian-agent) / [algo-notebook](https://github.com/tkzzzzzz6/algo-notebook)
 -   <a href="https://tanke.asia/"><img src="./assets/icons/blog.svg" width="16" height="16" alt="Blog" /></a> Blog: [tanke.asia](https://tanke.asia/)
 -   <a href="mailto:tk2535550189@gmail.com"><img src="./assets/icons/email.svg" width="16" height="16" alt="Email" /></a> Email: [tk2535550189@gmail.com](mailto:tk2535550189@gmail.com)
+
+<br clear="right" />
 
 ---
 
