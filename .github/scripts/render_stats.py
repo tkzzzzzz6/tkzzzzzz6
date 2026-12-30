@@ -55,21 +55,22 @@ ICONS = {
 
 THEMES = {
     "dark": {
-        "bg": "#101e26",
+        "bg": "none",
         "divider": "#1d333f",
-        "grid": "#1c313d",
-        "axis": "#2b4757",
+        "section_divider": "#304b5a",
+        "grid": "#325567",
+        "axis": "#4e7a90",
         "title": "#f8fafc",
         "subtitle": "#7d99a8",
         "icon_badge_bg": "#173444",
         "icon_badge_fg": "#38bdf8",
         "text": "#eef5f9",
         "value": "#dce9f0",
-        "muted": "#7d99a8",
-        "heat_empty": "#192d38",
-        "heat_levels": ["#1e5670", "#2285ab", "#38bdf8", "#a5f3fc"],
-        "track": "#1a2f3a",
-        "other_bar": "#5b7280",
+        "muted": "#8aa4b3",
+        "heat_empty": "#223c4a",
+        "heat_levels": ["#21637e", "#258eb5", "#38bdf8", "#a5f3fc"],
+        "track": "#243f4d",
+        "other_bar": "#647c8a",
         "chips": {
             "blue":   {"bg": "#153244", "fg": "#38bdf8", "label": "#93c5d9"},
             "green":  {"bg": "#12342c", "fg": "#34d399", "label": "#86cbb6"},
@@ -90,10 +91,11 @@ THEMES = {
         ],
     },
     "light": {
-        "bg": "#f4f8fa",
+        "bg": "none",
         "divider": "#dce7ed",
-        "grid": "#dde8ee",
-        "axis": "#bacbd5",
+        "section_divider": "#b8cad5",
+        "grid": "#b4c8d4",
+        "axis": "#6e8fa1",
         "title": "#0f172a",
         "subtitle": "#64748b",
         "icon_badge_bg": "#dff0f8",
@@ -300,7 +302,7 @@ def render_codestats_svg(
     history_days: int = 30,
     max_languages: int = 8,
 ) -> str:
-    height = 376
+    height = 398
     pad_x = 26
 
     raw_dates: dict[str, int] = {
@@ -360,7 +362,6 @@ def render_codestats_svg(
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{WIDTH}" height="{height}" '
         f'viewBox="0 0 {WIDTH} {height}" role="img" aria-label="Code::Stats activity">',
         f'<style>text {{ font-family: {FONT_FAMILY}; }}</style>',
-        f'<rect x="0" y="0" width="{WIDTH}" height="{height}" rx="12" fill="{theme["bg"]}"/>',
     ]
 
     # Header with icon badge + semantic chips
@@ -470,18 +471,23 @@ def render_codestats_svg(
     ] if series else [0] * history_days
     y_max = nice_ceil(max(day_sums, default=0))
 
-    # Y gridlines & ticks
+    # Y value gridlines & ticks + bold horizontal X-axis and vertical Y-axis
     for frac in (0.0, 0.5, 1.0):
         gy = chart_y + chart_h * (1.0 - frac)
         val = int(round(y_max * frac))
-        dash = ' stroke-dasharray="3 3"' if frac > 0 else ""
+        dash = ' stroke-dasharray="4 3"' if frac > 0 else ""
         line_col = theme["grid"] if frac > 0 else theme["axis"]
+        line_w = "1.6" if frac > 0 else "2.0"
         parts.append(
             f'<line x1="{chart_x}" y1="{gy:.1f}" x2="{chart_x + chart_w}" y2="{gy:.1f}" '
-            f'stroke="{line_col}" stroke-width="1"{dash}/>'
-            f'<text x="{chart_x - 7}" y="{gy + 3.5:.1f}" text-anchor="end" '
-            f'font-size="9.5" fill="{theme["muted"]}">{val:,}</text>'
+            f'stroke="{line_col}" stroke-width="{line_w}"{dash}/>'
+            f'<text x="{chart_x - 8}" y="{gy + 3.5:.1f}" text-anchor="end" '
+            f'font-size="9.5" font-weight="600" fill="{theme["muted"]}">{val:,}</text>'
         )
+    parts.append(
+        f'<line x1="{chart_x}" y1="{chart_y}" x2="{chart_x}" y2="{chart_y + chart_h + 1}" '
+        f'stroke="{theme["axis"]}" stroke-width="2.0" stroke-linecap="square"/>'
+    )
 
     # Stacked bars
     slot_w = chart_w / history_days
@@ -527,8 +533,8 @@ def render_codestats_svg(
         tx = chart_x + i * slot_w + slot_w / 2
         label = bar_dates[i].strftime("%b %d").replace(" 0", " ")
         parts.append(
-            f'<text x="{tx:.1f}" y="{chart_y + chart_h + 15}" text-anchor="middle" '
-            f'font-size="9.5" fill="{theme["muted"]}">{label}</text>'
+            f'<text x="{tx:.1f}" y="{chart_y + chart_h + 16}" text-anchor="middle" '
+            f'font-size="9.5" font-weight="600" fill="{theme["muted"]}">{label}</text>'
         )
 
     # Legend strip
@@ -547,6 +553,13 @@ def render_codestats_svg(
             f'fill="{theme["value"]}">{esc(name)}</text>'
         )
         leg_x += item_w
+
+    # Bold horizontal divider separating Code::Stats from Coding Time below
+    div_y = leg_y + 26.0
+    parts.append(
+        f'<line x1="{pad_x}" y1="{div_y:.1f}" x2="{WIDTH - pad_x}" y2="{div_y:.1f}" '
+        f'stroke="{theme["section_divider"]}" stroke-width="2.5" stroke-linecap="round"/>'
+    )
 
     parts.append("</svg>")
     return "\n".join(parts) + "\n"
@@ -581,7 +594,6 @@ def render_hackatime_svg(
         f'<defs><clipPath id="ht-bar-clip">'
         f'<rect x="{pad_x}" y="60" width="{inner_w}" height="10" rx="5"/>'
         f'</clipPath></defs>',
-        f'<rect x="0" y="0" width="{WIDTH}" height="{height}" rx="12" fill="{theme["bg"]}"/>',
     ]
 
     # Header with icon badge + semantic chips

@@ -1,7 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="840" height="222" viewBox="0 0 840 222" role="img" aria-label="Hackatime coding time">
 <style>text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }</style>
 <defs><clipPath id="ht-bar-clip"><rect x="26" y="60" width="788" height="10" rx="5"/></clipPath></defs>
-<rect x="0" y="0" width="840" height="222" rx="12" fill="#f4f8fa"/>
 <rect x="26.0" y="16.0" width="28" height="28" rx="8" fill="#dff0f8"/><g transform="translate(32.00,22.00) scale(0.6667)" fill="none" stroke="#0284c7" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></g>
 <text x="63" y="29" font-size="15.5" font-weight="700" fill="#0f172a">Coding Time</text><text x="63" y="43" font-size="10.5" fill="#64748b">Hackatime · All Time</text>
 <rect x="727.6" y="18.0" width="86.4" height="24" rx="12" fill="#fef3c7"/><g transform="translate(736.58,24.00) scale(0.5000)" fill="none" stroke="#b45309" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3q1 4 4 6.5t3 5.5a1 1 0 0 1-14 0 5 5 0 0 1 1-3 1 1 0 0 0 5 0c0-2-1.5-3-1.5-5q0-2 2.5-4"/></g><text x="753.6" y="33.8" font-size="11"><tspan font-weight="700" fill="#b45309">10d</tspan><tspan dx="3.5" font-size="10.5" font-weight="500" fill="#8a602a">streak</tspan></text>
