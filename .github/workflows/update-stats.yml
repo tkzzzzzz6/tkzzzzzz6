@@ -37,7 +37,8 @@ jobs:
               --codestats-user "$tmp_dir/cs_user.json" \
               --codestats-graph "$tmp_dir/cs_graph.json" \
               --hackatime "$tmp_dir/hackatime.json" \
-              --out-dir assets || echo "Skip updating stats SVGs (render failed)"
+              --out-dir assets \
+              --readme README.md || echo "Skip updating stats SVGs (render failed)"
           else
             echo "Skip updating stats SVGs (API fetch failed)"
           fi

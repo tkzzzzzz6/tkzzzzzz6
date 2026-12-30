@@ -52,6 +52,12 @@ My name is **Ke Tan** (`tkzzzzzz6`). I'm a computer science student from Sichuan
   </a>
 </div>
 
+<div align="right">
+<!--START_SECTION:stats-updated-->
+<sub>Last updated: 2026-12-30 20:25 (UTC+8)</sub>
+<!--END_SECTION:stats-updated-->
+</div>
+
 ---
 
 <div align="center">

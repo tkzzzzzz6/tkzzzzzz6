@@ -11,6 +11,7 @@ import html
 import json
 import math
 from pathlib import Path
+import re
 import xml.etree.ElementTree as ET
 
 CST = timezone(timedelta(hours=8))
@@ -680,19 +681,42 @@ def render_hackatime_svg(
     return "\n".join(parts) + "\n"
 
 
+UPDATED_START = "<!--START_SECTION:stats-updated-->"
+UPDATED_END = "<!--END_SECTION:stats-updated-->"
+
+
+def update_readme_timestamp(readme_path: Path, now_cst: datetime) -> None:
+    content = readme_path.read_text(encoding="utf-8")
+    pattern = re.compile(
+        rf"({re.escape(UPDATED_START)})(.*?)({re.escape(UPDATED_END)})",
+        flags=re.DOTALL,
+    )
+    if not pattern.search(content):
+        print(f"Warning: timestamp markers not found in {readme_path}")
+        return
+    stamp = now_cst.strftime("%Y-%m-%d %H:%M")
+    line = f"\n<sub>Last updated: {stamp} (UTC+8)</sub>\n"
+    updated = pattern.sub(lambda m: f"{m.group(1)}{line}{m.group(3)}", content, count=1)
+    if updated != content:
+        readme_path.write_text(updated, encoding="utf-8")
+        print(f"Updated stats timestamp in {readme_path}: {stamp} (UTC+8)")
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--codestats-user", type=Path, required=True)
     parser.add_argument("--codestats-graph", type=Path, required=True)
     parser.add_argument("--hackatime", type=Path, required=True)
     parser.add_argument("--out-dir", type=Path, required=True)
+    parser.add_argument("--readme", type=Path, default=None)
     args = parser.parse_args()
 
     args.out_dir.mkdir(parents=True, exist_ok=True)
     cs_user = json.loads(args.codestats_user.read_text(encoding="utf-8"))
     cs_graph = json.loads(args.codestats_graph.read_text(encoding="utf-8"))
     ht_data = json.loads(args.hackatime.read_text(encoding="utf-8"))
-    today = datetime.now(CST).date()
+    now_cst = datetime.now(CST)
+    today = now_cst.date()
 
     outputs: dict[str, str] = {}
     for mode, theme in THEMES.items():
@@ -704,6 +728,9 @@ def main() -> int:
         validate_svg(svg, out_path)
         out_path.write_text(svg, encoding="utf-8")
         print(f"Wrote {out_path} ({len(svg.encode('utf-8')):,} bytes)")
+
+    if args.readme is not None:
+        update_readme_timestamp(args.readme, now_cst)
     return 0
 
 
