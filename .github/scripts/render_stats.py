@@ -557,9 +557,8 @@ def render_hackatime_svg(
     theme: dict,
     langs_count: int = 9,
 ) -> str:
-    height = 282
+    height = 292
     pad_x = 26
-    pad_y = 22
 
     data = hackatime_data.get("data") or hackatime_data
     total_seconds = float(data.get("total_seconds") or 0)
@@ -574,80 +573,89 @@ def render_hackatime_svg(
     filtered_total = sum(float(l.get("total_seconds") or 0) for l in filtered)
     top_langs = filtered[:langs_count]
 
+    # Geometry for vertical stacked bar + right-side ranked rows
+    row_step_y = 23.0
+    row0_cy = 78.0
+    vbar_x = pad_x
+    vbar_w = 16
+    vbar_y = row0_cy - 4.0  # flush with top of row 1 bar (74)
+    vbar_h = (max(len(top_langs) - 1, 0) * row_step_y) + 8.0  # flush with bottom of last row bar (266)
+
     parts: list[str] = [
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{WIDTH}" height="{height}" '
         f'viewBox="0 0 {WIDTH} {height}" role="img" aria-label="Hackatime coding time">',
         f'<style>text {{ font-family: {FONT_FAMILY}; }}</style>',
+        f'<defs><clipPath id="ht-vbar-clip">'
+        f'<rect x="{vbar_x}" y="{vbar_y:.1f}" width="{vbar_w}" height="{vbar_h:.1f}" rx="8"/>'
+        f'</clipPath></defs>',
         f'<rect x="0" y="0" width="{WIDTH}" height="{height}" rx="12" fill="{theme["bg"]}"/>',
     ]
 
-    # Left column: title header + vertically stacked KPI tiles
-    left_w = 216
-    parts.append(render_header_badge(pad_x, pad_y, "clock", theme))
+    # Header in its original horizontal position (icon badge + title + semantic KPI chips)
+    parts.append(render_header_badge(pad_x, 16, "clock", theme))
     parts.append(
-        f'<text x="{pad_x + 37}" y="{pad_y + 13}" font-size="15.5" font-weight="700" '
+        f'<text x="{pad_x + 37}" y="29" font-size="15.5" font-weight="700" '
         f'fill="{theme["title"]}">Coding Time</text>'
-        f'<text x="{pad_x + 37}" y="{pad_y + 27}" font-size="10.5" '
+        f'<text x="{pad_x + 37}" y="43" font-size="10.5" '
         f'fill="{theme["subtitle"]}">Hackatime · All Time</text>'
     )
-
-    tiles = [("clock", format_duration(total_seconds), "Total coding time", "blue")]
-    if daily_avg_sec > 0:
-        tiles.append(("chart-column", f"{format_duration(daily_avg_sec)} / day", "Daily average", "green"))
+    chips = []
     if isinstance(streak, int) and streak > 0:
-        tiles.append(("flame", f"{streak} days", "Current streak", "amber"))
+        chips.append(("flame", f"{streak}d", "streak", "amber"))
+    if daily_avg_sec > 0:
+        chips.append(("chart-column", format_duration(daily_avg_sec), "/ day", "green"))
+    chips.append(("clock", format_duration(total_seconds), "total", "blue"))
+    cursor_x = float(WIDTH - pad_x)
+    for icon_name, val, lbl, tone in chips:
+        markup, cursor_x = render_chip(cursor_x, 18, icon_name, val, lbl, tone, theme)
+        parts.append(markup)
 
-    tile_start_y = 74.0
-    tile_avail_h = (height - pad_y) - tile_start_y  # 186
-    tile_gap = 12.0
-    tile_h = (tile_avail_h - tile_gap * (len(tiles) - 1)) / len(tiles)
-    for i, (icon_name, val, lbl, tone) in enumerate(tiles):
-        chip = theme["chips"][tone]
-        ty = tile_start_y + i * (tile_h + tile_gap)
-        badge_sz = 28.0
-        bx = pad_x + 12.0
-        by = ty + (tile_h - badge_sz) / 2.0
-        parts.append(
-            f'<rect x="{pad_x}" y="{ty:.1f}" width="{left_w}" height="{tile_h:.1f}" '
-            f'rx="10" fill="{chip["bg"]}"/>'
-            f'{render_icon(icon_name, bx + 6, by + 6, 16, chip["fg"], stroke_width=2.2)}'
-            f'<text x="{pad_x + 44}" y="{ty + tile_h / 2 - 2.0:.1f}" font-size="14.5" '
-            f'font-weight="700" fill="{chip["fg"]}">{esc(val)}</text>'
-            f'<text x="{pad_x + 44}" y="{ty + tile_h / 2 + 13.0:.1f}" font-size="10" '
-            f'font-weight="500" fill="{chip["label"]}">{esc(lbl)}</text>'
-        )
-
-    # Subtle vertical hairline divider
-    div_x = pad_x + left_w + 24
+    # Subtle hairline divider under header
     parts.append(
-        f'<line x1="{div_x}" y1="{pad_y + 2}" x2="{div_x}" y2="{height - pad_y - 2}" '
+        f'<line x1="{pad_x}" y1="58" x2="{WIDTH - pad_x}" y2="58" '
         f'stroke="{theme["divider"]}" stroke-width="1"/>'
     )
 
-    # Right column: ranked horizontal language bars (highest -> lowest)
-    right_x = div_x + 24
-    right_end = WIDTH - pad_x
+    # Left: vertical stacked proportion bar (exact overall bar rotated vertically)
     parts.append(
-        render_icon("layers", right_x, pad_y + 4, 13, theme["icon_badge_fg"], stroke_width=2.1)
-        + f'<text x="{right_x + 19}" y="{pad_y + 14.5}" font-size="12" font-weight="600" '
-        f'fill="{theme["text"]}">Top languages</text>'
-        f'<text x="{right_end}" y="{pad_y + 14.5}" text-anchor="end" font-size="10" '
-        f'font-weight="500" fill="{theme["muted"]}">% of coding languages</text>'
+        f'<rect x="{vbar_x}" y="{vbar_y:.1f}" width="{vbar_w}" height="{vbar_h:.1f}" '
+        f'rx="8" fill="{theme["track"]}"/>'
     )
+    if filtered_total > 0:
+        bar_parts = ['<g clip-path="url(#ht-vbar-clip)">']
+        by = vbar_y
+        for idx, lang in enumerate(top_langs):
+            sec = float(lang.get("total_seconds") or 0)
+            sh = (sec / filtered_total) * vbar_h
+            color = pick_lang_color(str(lang.get("name") or ""), idx, theme)
+            bar_parts.append(
+                f'<rect x="{vbar_x}" y="{by:.2f}" width="{vbar_w}" '
+                f'height="{max(sh - 1.4, 0.8):.2f}" fill="{color}">'
+                f'<title>{esc(lang.get("name", ""))}: {format_duration(sec)}</title></rect>'
+            )
+            by += sh
+        remaining = vbar_y + vbar_h - by
+        if remaining > 0.5:
+            bar_parts.append(
+                f'<rect x="{vbar_x}" y="{by:.2f}" width="{vbar_w}" '
+                f'height="{remaining:.2f}" fill="{theme["other_bar"]}">'
+                f'<title>Other languages</title></rect>'
+            )
+        bar_parts.append("</g>")
+        parts.append("".join(bar_parts))
 
-    name_x = right_x + 13
-    bar_x = right_x + 104
-    pct_x = right_end
-    dur_x = right_end - 44
-    bar_w = dur_x - 68 - bar_x  # ~298px clean bar track
+    # Right: ranked horizontal language bars (highest -> lowest)
+    list_x = vbar_x + vbar_w + 22  # 64
+    name_x = list_x + 14           # 78
+    bar_x = list_x + 114           # 178
+    pct_x = WIDTH - pad_x          # 814
+    dur_x = pct_x - 50             # 764
+    bar_w = dur_x - 74 - bar_x     # 512
 
     max_lang_sec = max((float(l.get("total_seconds") or 0) for l in top_langs), default=1.0)
-    row_start_y = 66.0
-    row_avail_h = (height - pad_y - 4) - row_start_y
-    row_step_y = row_avail_h / max(len(top_langs) - 1, 1) if len(top_langs) > 1 else 24.0
-
     for idx, lang in enumerate(top_langs):
-        y = row_start_y + idx * row_step_y
+        cy = row0_cy + idx * row_step_y
+        text_y = cy + 4.0
         name = str(lang.get("name") or "")
         sec = float(lang.get("total_seconds") or 0)
         pct = (sec / filtered_total * 100.0) if filtered_total > 0 else 0.0
@@ -656,16 +664,16 @@ def render_hackatime_svg(
         fill_w = (sec / max_lang_sec) * bar_w if max_lang_sec > 0 else 0.0
 
         parts.append(
-            f'<circle cx="{right_x + 4:.1f}" cy="{y - 3.5:.1f}" r="4" fill="{color}"/>'
-            f'<text x="{name_x:.1f}" y="{y:.1f}" font-size="11.5" font-weight="600" '
+            f'<circle cx="{list_x + 4:.1f}" cy="{cy:.1f}" r="4" fill="{color}"/>'
+            f'<text x="{name_x:.1f}" y="{text_y:.1f}" font-size="11.5" font-weight="600" '
             f'fill="{theme["text"]}">{esc(name)}</text>'
-            f'<rect x="{bar_x:.1f}" y="{y - 8.0:.1f}" width="{bar_w:.1f}" height="8" '
+            f'<rect x="{bar_x:.1f}" y="{cy - 4.0:.1f}" width="{bar_w:.1f}" height="8" '
             f'rx="4" fill="{theme["track"]}"/>'
-            f'<rect x="{bar_x:.1f}" y="{y - 8.0:.1f}" width="{max(fill_w, 4.0):.1f}" height="8" '
+            f'<rect x="{bar_x:.1f}" y="{cy - 4.0:.1f}" width="{max(fill_w, 4.0):.1f}" height="8" '
             f'rx="4" fill="{color}"><title>{esc(name)}: {esc(dur)} ({pct:.1f}%)</title></rect>'
-            f'<text x="{dur_x:.1f}" y="{y:.1f}" text-anchor="end" font-size="11" '
+            f'<text x="{dur_x:.1f}" y="{text_y:.1f}" text-anchor="end" font-size="11" '
             f'font-weight="600" fill="{theme["value"]}">{esc(dur)}</text>'
-            f'<text x="{pct_x:.1f}" y="{y:.1f}" text-anchor="end" font-size="10.5" '
+            f'<text x="{pct_x:.1f}" y="{text_y:.1f}" text-anchor="end" font-size="10.5" '
             f'font-weight="500" fill="{theme["muted"]}">{pct:.1f}%</text>'
         )
 
