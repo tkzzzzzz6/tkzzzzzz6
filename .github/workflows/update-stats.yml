@@ -45,13 +45,25 @@ jobs:
             'https://github-readme-stats.hackclub.dev/api/wakatime?username=15679&api_domain=hackatime.hackclub.com&theme=blue-green&custom_title=Coding%20Time&layout=compact&cache_seconds=3600&langs_count=9&hide=Other,json,yaml,toml,text' \
             'assets/hackatime.svg'
 
-      - name: Commit updated SVGs
+      - name: Sync latest blog posts
+        run: |
+          tmp_feed="$(mktemp)"
+          if curl -fsSL --retry 3 --retry-delay 5 --max-time 30 \
+               -H 'User-Agent: Mozilla/5.0 (compatible; github-profile-updater/1.0)' \
+               'https://tanke.asia/atom.xml' -o "$tmp_feed"; then
+            python3 .github/scripts/update_blog_posts.py "$tmp_feed" README.md || echo "Skip updating blog posts (parse failed)"
+          else
+            echo "Skip updating blog posts (fetch failed)"
+          fi
+          rm -f "$tmp_feed"
+
+      - name: Commit updated profile files
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/*.svg
+          git add assets/*.svg README.md
           if ! git diff --cached --quiet; then
-            git commit -m "chore: update coding stats"
+            git commit -m "chore: update profile stats and blog posts"
             git pull --rebase origin main
             git push
           fi

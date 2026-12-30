@@ -2,44 +2,30 @@
   <img src="https://capsule-render.vercel.app/api?type=waving&color=0:0f2027,50:203a43,100:2c5364&height=160&section=header&text=Welcome++%E1%90%95%29%20%E2%B8%9D&fontColor=ffffff&fontSize=38&animation=twinkling" alt="header" />
 </div>
 
-<div align="center">
-  <a href="mailto:tk2535550189@gmail.com"><img src="https://img.shields.io/badge/Email-tk2535550189%40gmail.com-2c5364?style=for-the-badge&logo=gmail&logoColor=white" alt="Email" /></a>
-  <a href="https://tanke.asia/"><img src="https://img.shields.io/badge/Blog-tanke.asia-203a43?style=for-the-badge" alt="Blog" /></a>
-  <a href="https://github.com/tkzzzzzz6/tkzzzzzz6"><img src="https://img.shields.io/badge/Profile_Repo-View-0f2027?style=for-the-badge" alt="Profile Repo" /></a>
-</div>
+My name is **Ke Tan** (`tkzzzzzz6`). I'm a computer science student in Sichuan, China.
 
-<div align="center" style="margin-top: 10px;">
-  <img src="https://img.shields.io/badge/Birthday-2004--12--09-5a7a8c?style=flat-square&logo=birthday" alt="Birthday" />
-  <img src="https://img.shields.io/badge/WeChat-ttk__1012-4caf50?style=flat-square&logo=wechat" alt="WeChat" />
-</div>
+-   :pencil2: C++ / Python / Go / Rust / C# / TypeScript
+-   :hammer_and_wrench: [pvman](https://github.com/tkzzzzzz6/pvman) / [ccfddl-tui-rs](https://github.com/tkzzzzzz6/ccfddl-tui-rs) / [Ariadnian-agent](https://github.com/tkzzzzzz6/Ariadnian-agent) / [algo-notebook](https://github.com/tkzzzzzz6/algo-notebook)
+-   :globe_with_meridians: Blog: [tanke.asia](https://tanke.asia/)
+-   :email: Email: [tk2535550189@gmail.com](mailto:tk2535550189@gmail.com)
+-   :speech_balloon: WeChat: `ttk_1012`
+-   :birthday: 2004-12-09
 
 ---
 
-## About
+### [Latest blog posts](https://tanke.asia/)
 
-- A student majoring in computer science.
-- Focus: learning, building, and sharing.
-<!-- - Interests: AI, GameDev, and clean UI. -->
+<!--START_SECTION:blog-posts-->
+-   2026-12-28 [牛客每日一题-小红的矩阵行走](https://tanke.asia/2026/12/28/2026-12-28-%E7%89%9B%E5%AE%A2%E6%AF%8F%E6%97%A5%E4%B8%80%E9%A2%98-%E5%B0%8F%E7%BA%A2%E7%9A%84%E7%9F%A9%E9%98%B5%E8%A1%8C%E8%B5%B0/)
+-   2026-12-15 [用 Three.js 搭建一个海洋与船舶交互系统](https://tanke.asia/2026/12/15/2026-12-15-%E6%B5%B7%E6%B4%8B%E8%88%B9%E8%88%B6%E4%BA%A4%E4%BA%92%E7%B3%BB%E7%BB%9F/)
+-   2026-12-10 [MMD 与 Ray-MMD 入门：安装、黑模排查与视频导出](https://tanke.asia/2026/12/10/2026-12-10-MMD%E4%B8%8ERay-MMD%E5%85%A5%E9%97%A8%E6%95%99%E7%A8%8B/)
+-   2026-11-26 [FlowAlign 论文阅读：免反演图像编辑，如何改对内容又保住原图？](https://tanke.asia/2026/11/26/2026-11-26-%E8%AE%BA%E6%96%87%E9%98%85%E8%AF%BB-FlowAlign/)
+-   2026-11-08 [Colab 与 VS Code Remote SSH：常用命令与配置示例](https://tanke.asia/2026/11/08/2026-11-08-Colab%20%E4%B8%8E%20VS%20Code%20Remote%20SSH%EF%BC%9A%E5%B8%B8%E7%94%A8%E5%91%BD%E4%BB%A4%E4%B8%8E%E9%85%8D%E7%BD%AE%E7%A4%BA%E4%BE%8B/)
+<!--END_SECTION:blog-posts-->
 
-## Stats
+---
 
-<!-- 右侧：GitHub统计信息 -->
-<!--
-<div align="center" style="margin-top: 10px;">
-  <div style="margin-bottom: 10px;">
-    <a href="#" style="text-decoration: none; display: inline-block;">
-      <img src="https://github-readme-stats.vercel.app/api?username=tkzzzzzz6&show_icons=true&theme=dracula&border_radius=15&hide_border=true" width="100%" style="max-width: 300px;" alt="GitHub Stats" />
-    </a>
-  </div>
-  <div>
-    <a href="#" style="text-decoration: none; display: inline-block;">
-      <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=tkzzzzzz6&border_radius=1&theme=dracula&layout=compact&hide_border=true&langs_count=10" width="100%" style="max-width: 300px;" alt="Top Languages" />
-    </a>
-  </div>
-</div>
--->
-
-<!-- 编码时长统计表 -->
+### Coding stats
 
 <div align="center">
   <a href="https://codestats.net/users/tkzzzzzz6">
@@ -53,19 +39,8 @@
   </a>
 </div>
 
-## Visitor Counter
+---
 
 <div align="center">
   <img src="https://count.getloli.com/@tkzzzzzz6-profile?theme=rule34&padding=8&offset=0&align=top&scale=1&pixelated=1&darkmode=auto" alt="visitor counter" />
 </div>
-
-<!-- 黑色仓库引导 -->
-<!-- <p width="100%" align="center">
-  <a align="left" href="https://github.com/tkzzzzzz6/Algorithm_beginner_learning_notes" title="Algorithm_beginner_learning_notes"><img align="left" height="115" src="https://github-readme-stats.vercel.app/api/pin/?username=tkzzzzzz6&repo=Algorithm_beginner_learning_notes&theme=gotham">
-
-</a><a align="right" href="https://github.com/tkzzzzzz6/downing_detect" title="downing_detect"><img align="right" height="115" src="https://github-readme-stats.vercel.app/api/pin/?username=tkzzzzzz6&repo=downing_detect&theme=gotham"></a>
-</p> -->
-
-<!-- codefoces -->
-<!-- https://codeforces-readme-stats.vercel.app/ -->
-<!-- [![Codeforces Stats](https://codeforces-readme-stats.vercel.app/api/card?username=ttkqwe&theme=yeblu&disable_animations=false&show_icons=true&force_username=true)](https://codeforces.com/profile/ttkqwe) -->
