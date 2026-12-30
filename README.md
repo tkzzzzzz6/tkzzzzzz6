@@ -2,7 +2,7 @@
   <img src="https://capsule-render.vercel.app/api?type=waving&color=0:0f2027,50:203a43,100:2c5364&height=160&section=header&text=Welcome++%E1%90%95%29%20%E2%B8%9D&fontColor=ffffff&fontSize=38&animation=twinkling" alt="header" />
 </div>
 
-My name is **Ke Tan** (`tkzzzzzz6`). I'm a computer science student in Sichuan, China.
+My name is **Ke Tan** (`tkzzzzzz6`). I'm a computer science student from Sichuan, China.
 
 -   <img src="./assets/icons/code.svg" width="16" height="16" alt="Languages" /> C++ / Python / Go / Rust / C# / TypeScript
 -   <img src="./assets/icons/projects.svg" width="16" height="16" alt="Projects" /> [pvman](https://github.com/tkzzzzzz6/pvman) / [ccfddl-tui-rs](https://github.com/tkzzzzzz6/ccfddl-tui-rs) / [Ariadnian-agent](https://github.com/tkzzzzzz6/Ariadnian-agent) / [algo-notebook](https://github.com/tkzzzzzz6/algo-notebook)
