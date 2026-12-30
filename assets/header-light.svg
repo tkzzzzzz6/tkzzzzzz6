@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="840" height="148" viewBox="0 0 840 148" role="img" aria-label="Welcome banner">
   <style>
-    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", Helvetica, Arial, sans-serif; }
     @keyframes twinkle { 0%, 100% { opacity: 0.35; } 50% { opacity: 0.95; } }
     .s1 { animation: twinkle 3.6s ease-in-out infinite; }
     .s2 { animation: twinkle 4.4s ease-in-out 1.1s infinite; }
@@ -11,27 +11,27 @@
       <rect x="0" y="0" width="840" height="148" rx="14"/>
     </clipPath>
     <linearGradient id="bg-l" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#e0f2fe"/>
-      <stop offset="55%" stop-color="#eaf6fd"/>
-      <stop offset="100%" stop-color="#dcfce7"/>
+      <stop offset="0%" stop-color="#52628a"/>
+      <stop offset="52%" stop-color="#647098"/>
+      <stop offset="100%" stop-color="#6e84a9"/>
     </linearGradient>
-    <radialGradient id="glow-l1" cx="0.16" cy="0.22" r="0.50">
-      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.22"/>
-      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+    <radialGradient id="glow-l1" cx="0.16" cy="0.20" r="0.50">
+      <stop offset="0%" stop-color="#fdeee4" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#fdeee4" stop-opacity="0"/>
     </radialGradient>
     <radialGradient id="glow-l2" cx="0.86" cy="0.28" r="0.46">
-      <stop offset="0%" stop-color="#34d399" stop-opacity="0.18"/>
-      <stop offset="100%" stop-color="#34d399" stop-opacity="0"/>
+      <stop offset="0%" stop-color="#c9b6be" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#c9b6be" stop-opacity="0"/>
     </radialGradient>
     <linearGradient id="wave-l1" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#0284c7" stop-opacity="0.22"/>
-      <stop offset="50%" stop-color="#06b6d4" stop-opacity="0.18"/>
-      <stop offset="100%" stop-color="#10b981" stop-opacity="0.18"/>
+      <stop offset="0%" stop-color="#ece1df" stop-opacity="0.24"/>
+      <stop offset="55%" stop-color="#ffffff" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#c9b6be" stop-opacity="0.26"/>
     </linearGradient>
     <linearGradient id="wave-l2" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#0ea5e9" stop-opacity="0.16"/>
-      <stop offset="60%" stop-color="#0891b2" stop-opacity="0.14"/>
-      <stop offset="100%" stop-color="#0d9488" stop-opacity="0.14"/>
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.30"/>
+      <stop offset="65%" stop-color="#ece1df" stop-opacity="0.26"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.24"/>
     </linearGradient>
   </defs>
   <g clip-path="url(#card-clip-l)">
@@ -39,23 +39,20 @@
     <rect x="0" y="0" width="840" height="148" fill="url(#glow-l1)"/>
     <rect x="0" y="0" width="840" height="148" fill="url(#glow-l2)"/>
 
-    <!-- Subtle decorative stars matching chip accents -->
-    <circle class="s1" cx="96" cy="34" r="2.2" fill="#0284c7"/>
-    <circle class="s2" cx="152" cy="64" r="1.5" fill="#0891b2"/>
-    <circle class="s3" cx="220" cy="28" r="1.7" fill="#16a34a"/>
-    <circle class="s2" cx="650" cy="32" r="1.9" fill="#0284c7"/>
-    <circle class="s1" cx="718" cy="58" r="1.6" fill="#d97706"/>
-    <circle class="s3" cx="764" cy="28" r="2.3" fill="#0891b2"/>
-    <circle class="s2" cx="60" cy="78" r="1.4" fill="#7c3aed"/>
-    <circle class="s1" cx="792" cy="80" r="1.5" fill="#0d9488"/>
+    <circle class="s1" cx="92" cy="34" r="2.1" fill="#fdeee4"/>
+    <circle class="s2" cx="148" cy="64" r="1.5" fill="#ece1df"/>
+    <circle class="s3" cx="218" cy="28" r="1.7" fill="#ffffff"/>
+    <circle class="s2" cx="648" cy="32" r="1.9" fill="#fdeee4"/>
+    <circle class="s1" cx="716" cy="58" r="1.6" fill="#ece1df"/>
+    <circle class="s3" cx="764" cy="28" r="2.3" fill="#ffffff"/>
+    <circle class="s2" cx="58" cy="78" r="1.4" fill="#ece1df"/>
+    <circle class="s1" cx="792" cy="78" r="1.5" fill="#fdeee4"/>
 
-    <!-- Layered smooth ocean waves -->
-    <path d="M0,104 C140,76 280,128 420,102 C560,76 700,120 840,94 L840,148 L0,148 Z" fill="url(#wave-l1)"/>
-    <path d="M0,120 C160,138 300,98 460,118 C610,136 730,100 840,116 L840,148 L0,148 Z" fill="url(#wave-l2)"/>
-    <path d="M0,134 C190,122 360,146 560,131 C680,122 770,138 840,132 L840,148 L0,148 Z" fill="#ffffff" opacity="0.55"/>
+    <path d="M0,108 C140,86 280,130 420,108 C560,86 700,124 840,102 L840,148 L0,148 Z" fill="url(#wave-l1)"/>
+    <path d="M0,124 C160,140 300,106 460,122 C610,138 730,108 840,122 L840,148 L0,148 Z" fill="url(#wave-l2)"/>
+    <path d="M0,137 C190,127 360,147 560,135 C680,128 770,140 840,135 L840,148 L0,148 Z" fill="#ffffff" opacity="0.48"/>
 
-    <!-- Main title & crisp palette accent -->
-    <text x="420" y="68" text-anchor="middle" font-size="38" font-weight="700" letter-spacing="0.5" fill="#0f172a">Welcome <tspan fill="#0284c7">~</tspan></text>
-    <text x="420" y="96" text-anchor="middle" font-size="13" font-weight="500" letter-spacing="0.6" fill="#3b6e8c">tkzzzzzz6 · building tools, agents &amp; writing notes</text>
+    <text x="420" y="66" text-anchor="middle" font-size="37" font-weight="700" letter-spacing="0.4" fill="#ffffff">Welcome  (･ω･)ﾉ</text>
+    <text x="420" y="94" text-anchor="middle" font-size="13" font-weight="600" letter-spacing="0.5" fill="#f3f5fa">tkzzzzzz6 · building tools, agents &amp; writing notes</text>
   </g>
 </svg>
