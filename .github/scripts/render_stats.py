@@ -22,55 +22,63 @@ HIDE_HACKATIME = {"other", "json", "yaml", "toml", "text"}
 
 THEMES = {
     "dark": {
-        "bg": "#0f2027",
-        "border": "#203a43",
-        "grid": "#1c313a",
+        "bg": "#0d1c23",
+        "border": "#366273",
+        "divider": "#2c5364",
+        "grid": "#244350",
+        "axis": "#3b6677",
         "title": "#8ecae6",
-        "text": "#e6f1f5",
-        "muted": "#8aa8b5",
-        "pill_bg": "#172d36",
-        "pill_border": "#274754",
-        "heat_empty": "#162932",
-        "heat_levels": ["#1f4f63", "#1e7898", "#219ebc", "#8ecae6"],
-        "track": "#1a3039",
-        "other_bar": "#3c5864",
+        "text": "#eef6f9",
+        "muted": "#9cb9c6",
+        "pill_bg": "#152c36",
+        "pill_border": "#366273",
+        "heat_empty": "#162b35",
+        "heat_empty_stroke": "#244452",
+        "heat_levels": ["#1f5870", "#2282a6", "#38bdf8", "#a5f3fc"],
+        "track": "#18313c",
+        "track_stroke": "#2b4f5e",
+        "other_bar": "#64748b",
         "series": [
-            "#8ecae6",
-            "#219ebc",
-            "#00b4d8",
-            "#48cae4",
-            "#90e0ef",
-            "#ffd166",
-            "#f4d35e",
-            "#a3e635",
-            "#34d399",
-            "#fb7185",
+            "#60a5fa",  # Markdown - sky blue
+            "#22d3ee",  # C++ - bright cyan
+            "#facc15",  # Python - vivid yellow
+            "#a78bfa",  # TeX / Plain text - violet
+            "#fb923c",  # JavaScript / LaTeX - orange
+            "#4ade80",  # Shell / Zsh - mint green
+            "#f472b6",  # C# / ssh_config - pink
+            "#fbbf24",  # SQL / JSON - amber
+            "#2dd4bf",  # Go / Ignore - teal
+            "#fb7185",  # TypeScript / scminput - coral
         ],
     },
     "light": {
-        "bg": "#f6f9fb",
-        "border": "#d6e2e8",
-        "grid": "#e2ecf1",
-        "title": "#145b75",
+        "bg": "#f8fbfd",
+        "border": "#8aa8b6",
+        "divider": "#adc3ce",
+        "grid": "#cad9e0",
+        "axis": "#8aa8b6",
+        "title": "#0e516b",
         "text": "#0f2027",
-        "muted": "#5a7480",
-        "pill_bg": "#e9f1f5",
-        "pill_border": "#cddce4",
-        "heat_empty": "#e7eef2",
-        "heat_levels": ["#b6dce8", "#6fb8cf", "#219ebc", "#126782"],
-        "track": "#e2ebf0",
-        "other_bar": "#94aeb9",
+        "muted": "#455e6a",
+        "pill_bg": "#e7f1f6",
+        "pill_border": "#8aa8b6",
+        "heat_empty": "#e7eff3",
+        "heat_empty_stroke": "#c4d5de",
+        "heat_levels": ["#bae6fd", "#38bdf8", "#0284c7", "#0c4a6e"],
+        "track": "#e2ecf1",
+        "track_stroke": "#b2c7d1",
+        "other_bar": "#64748b",
         "series": [
-            "#0284c7",
-            "#0e7490",
-            "#0891b2",
-            "#06b6d4",
-            "#14b8a6",
-            "#d97706",
-            "#ca8a04",
-            "#65a30d",
-            "#059669",
-            "#e11d48",
+            "#2563eb",  # Markdown - royal blue
+            "#0891b2",  # C++ - ocean cyan
+            "#ca8a04",  # Python - goldenrod
+            "#7c3aed",  # TeX / Plain text - purple
+            "#ea580c",  # JavaScript / LaTeX - orange
+            "#16a34a",  # Shell / Zsh - green
+            "#db2777",  # C# / ssh_config - rose
+            "#d97706",  # SQL / JSON - amber
+            "#0d9488",  # Go / Ignore - deep teal
+            "#e11d48",  # TypeScript / scminput - crimson
         ],
     },
 }
@@ -195,9 +203,9 @@ def render_pill(x_right: float, y: float, text: str, theme: dict) -> tuple[str, 
     x = x_right - pw
     markup = (
         f'<rect x="{x:.1f}" y="{y:.1f}" width="{pw:.1f}" height="22" rx="11" '
-        f'fill="{theme["pill_bg"]}" stroke="{theme["pill_border"]}" stroke-width="1"/>'
+        f'fill="{theme["pill_bg"]}" stroke="{theme["pill_border"]}" stroke-width="1.4"/>'
         f'<text x="{x + pw / 2:.1f}" y="{y + 15:.1f}" text-anchor="middle" '
-        f'font-size="11" font-weight="500" fill="{theme["text"]}">{esc(text)}</text>'
+        f'font-size="11" font-weight="600" fill="{theme["text"]}">{esc(text)}</text>'
     )
     return markup, x - 8.0
 
@@ -272,8 +280,8 @@ def render_codestats_svg(
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{WIDTH}" height="{height}" '
         f'viewBox="0 0 {WIDTH} {height}" role="img" aria-label="Code::Stats activity">',
         f'<style>text {{ font-family: {FONT_FAMILY}; }}</style>',
-        f'<rect x="0.5" y="0.5" width="{WIDTH - 1}" height="{height - 1}" rx="10" '
-        f'fill="{theme["bg"]}" stroke="{theme["border"]}" stroke-width="1"/>',
+        f'<rect x="1" y="1" width="{WIDTH - 2}" height="{height - 2}" rx="10" '
+        f'fill="{theme["bg"]}" stroke="{theme["border"]}" stroke-width="2"/>',
     ]
 
     # Header
@@ -335,9 +343,10 @@ def render_codestats_svg(
             fill = theme["heat_empty"] if lvl == 0 else theme["heat_levels"][lvl - 1]
             cx = hm_x + col * step
             cy = hm_y + row_idx * step
+            stroke_attr = f' stroke="{theme["heat_empty_stroke"]}" stroke-width="0.7"' if lvl == 0 else ""
             parts.append(
                 f'<rect x="{cx:.1f}" y="{cy:.1f}" width="{cell:.1f}" height="{cell:.1f}" '
-                f'rx="2.3" fill="{fill}"><title>{d.isoformat()}: {xp:,} XP</title></rect>'
+                f'rx="2.3" fill="{fill}"{stroke_attr}><title>{d.isoformat()}: {xp:,} XP</title></rect>'
             )
 
     # Subtle Less/More legend flush right at WIDTH - pad_x
@@ -352,9 +361,10 @@ def render_codestats_svg(
     )
     swatches = [theme["heat_empty"], *theme["heat_levels"]]
     for i, fill in enumerate(swatches):
+        sw_stroke = f' stroke="{theme["heat_empty_stroke"]}" stroke-width="0.7"' if i == 0 else ""
         parts.append(
             f'<rect x="{lg_x + i * 13:.1f}" y="{lg_y:.1f}" width="10" height="10" '
-            f'rx="2" fill="{fill}"/>'
+            f'rx="2" fill="{fill}"{sw_stroke}/>'
         )
     parts.append(
         f'<text x="{more_x:.1f}" y="{lg_y + 8.5:.1f}" text-anchor="end" '
@@ -364,7 +374,7 @@ def render_codestats_svg(
     # Divider between heatmap and bar chart
     parts.append(
         f'<line x1="{pad_x}" y1="184" x2="{WIDTH - pad_x}" y2="184" '
-        f'stroke="{theme["border"]}" stroke-width="1"/>'
+        f'stroke="{theme["divider"]}" stroke-width="1.5"/>'
     )
 
     # 30-day stacked bar chart section
@@ -389,11 +399,13 @@ def render_codestats_svg(
         val = int(round(y_max * frac))
         label = f"{val:,}"
         dash = ' stroke-dasharray="3 3"' if frac > 0 else ""
+        line_col = theme["grid"] if frac > 0 else theme["axis"]
+        line_w = "1.1" if frac > 0 else "1.5"
         parts.append(
             f'<line x1="{chart_x}" y1="{gy:.1f}" x2="{chart_x + chart_w}" y2="{gy:.1f}" '
-            f'stroke="{theme["grid"]}" stroke-width="1"{dash}/>'
+            f'stroke="{line_col}" stroke-width="{line_w}"{dash}/>'
             f'<text x="{chart_x - 7}" y="{gy + 3.5:.1f}" text-anchor="end" '
-            f'font-size="9.5" fill="{theme["muted"]}">{label}</text>'
+            f'font-size="9.5" font-weight="500" fill="{theme["muted"]}">{label}</text>'
         )
 
     # Stacked bars
@@ -496,8 +508,8 @@ def render_hackatime_svg(
         f'<defs><clipPath id="ht-bar-clip">'
         f'<rect x="{pad_x}" y="54" width="{inner_w}" height="10" rx="5"/>'
         f'</clipPath></defs>',
-        f'<rect x="0.5" y="0.5" width="{WIDTH - 1}" height="{height - 1}" rx="10" '
-        f'fill="{theme["bg"]}" stroke="{theme["border"]}" stroke-width="1"/>',
+        f'<rect x="1" y="1" width="{WIDTH - 2}" height="{height - 2}" rx="10" '
+        f'fill="{theme["bg"]}" stroke="{theme["border"]}" stroke-width="2"/>',
     ]
 
     # Header
@@ -518,10 +530,10 @@ def render_hackatime_svg(
         markup, cursor_x = render_pill(cursor_x, 14, pill_text, theme)
         parts.append(markup)
 
-    # Full-width rounded stacked proportion bar
+    # Full-width rounded stacked proportion bar with crisp border
     parts.append(
         f'<rect x="{pad_x}" y="54" width="{inner_w}" height="10" rx="5" '
-        f'fill="{theme["track"]}"/>'
+        f'fill="{theme["track"]}" stroke="{theme["track_stroke"]}" stroke-width="1"/>'
     )
     if filtered_total > 0:
         bar_parts = ['<g clip-path="url(#ht-bar-clip)">']
@@ -572,10 +584,10 @@ def render_hackatime_svg(
             f'fill="{theme["text"]}">{esc(name)}</text>'
             f'<text x="{x + col_w:.1f}" y="{y:.1f}" text-anchor="end" font-size="11" '
             f'fill="{theme["muted"]}">{esc(dur)} · {pct:.1f}%</text>'
-            f'<rect x="{x:.1f}" y="{y + 8:.1f}" width="{col_w:.1f}" height="5" '
-            f'rx="2.5" fill="{theme["track"]}"/>'
-            f'<rect x="{x:.1f}" y="{y + 8:.1f}" width="{max(mini_w, 3.0):.1f}" height="5" '
-            f'rx="2.5" fill="{color}"/>'
+            f'<rect x="{x:.1f}" y="{y + 8:.1f}" width="{col_w:.1f}" height="6" '
+            f'rx="3" fill="{theme["track"]}" stroke="{theme["track_stroke"]}" stroke-width="0.9"/>'
+            f'<rect x="{x:.1f}" y="{y + 8:.1f}" width="{max(mini_w, 3.0):.1f}" height="6" '
+            f'rx="3" fill="{color}"/>'
         )
 
     parts.append("</svg>")
