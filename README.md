@@ -13,6 +13,8 @@ My name is **Ke Tan** (`tkzzzzzz6`). I'm a computer science student from Sichuan
 -   <a href="https://github.com/tkzzzzzz6?tab=repositories"><img src="./assets/icons/projects.svg" width="16" height="16" alt="Projects" /></a> [pvman](https://github.com/tkzzzzzz6/pvman) / [ccfddl-tui-rs](https://github.com/tkzzzzzz6/ccfddl-tui-rs) / [Ariadnian-agent](https://github.com/tkzzzzzz6/Ariadnian-agent) / [algo-notebook](https://github.com/tkzzzzzz6/algo-notebook)
 -   <a href="https://tanke.asia/"><img src="./assets/icons/blog.svg" width="16" height="16" alt="Blog" /></a> Blog: [tanke.asia](https://tanke.asia/)
 -   <a href="mailto:tk2535550189@gmail.com"><img src="./assets/icons/email.svg" width="16" height="16" alt="Email" /></a> Email: [tk2535550189@gmail.com](mailto:tk2535550189@gmail.com)
+-   <a href="#latest-blog-posts"><img src="./assets/icons/interests.svg" width="16" height="16" alt="Interests" /></a> AI Agents / CLI &amp; TUI / Computer Vision / Anime
+-   <a href="https://space.bilibili.com/336136731"><img src="./assets/icons/social.svg" width="16" height="16" alt="Social" /></a> [Bilibili](https://space.bilibili.com/336136731) · [X](https://x.com/tkzzzzzz6) · [Steam](https://steamcommunity.com/id/ttkqwe/)
 
 <br clear="right" />
 
