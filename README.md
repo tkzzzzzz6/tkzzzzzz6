@@ -4,10 +4,10 @@
 
 My name is **Ke Tan** (`tkzzzzzz6`). I'm a computer science student from Sichuan, China.
 
--   <img src="./assets/icons/code.svg" width="16" height="16" alt="Languages" /> C++ / Python / Go / Rust / C# / TypeScript
--   <img src="./assets/icons/projects.svg" width="16" height="16" alt="Projects" /> [pvman](https://github.com/tkzzzzzz6/pvman) / [ccfddl-tui-rs](https://github.com/tkzzzzzz6/ccfddl-tui-rs) / [Ariadnian-agent](https://github.com/tkzzzzzz6/Ariadnian-agent) / [algo-notebook](https://github.com/tkzzzzzz6/algo-notebook)
--   <img src="./assets/icons/blog.svg" width="16" height="16" alt="Blog" /> Blog: [tanke.asia](https://tanke.asia/)
--   <img src="./assets/icons/email.svg" width="16" height="16" alt="Email" /> Email: [tk2535550189@gmail.com](mailto:tk2535550189@gmail.com)
+-   <a href="#coding-stats"><img src="./assets/icons/code.svg" width="16" height="16" alt="Languages" /></a> C++ / Python / Go / Rust / C# / TypeScript
+-   <a href="https://github.com/tkzzzzzz6?tab=repositories"><img src="./assets/icons/projects.svg" width="16" height="16" alt="Projects" /></a> [pvman](https://github.com/tkzzzzzz6/pvman) / [ccfddl-tui-rs](https://github.com/tkzzzzzz6/ccfddl-tui-rs) / [Ariadnian-agent](https://github.com/tkzzzzzz6/Ariadnian-agent) / [algo-notebook](https://github.com/tkzzzzzz6/algo-notebook)
+-   <a href="https://tanke.asia/"><img src="./assets/icons/blog.svg" width="16" height="16" alt="Blog" /></a> Blog: [tanke.asia](https://tanke.asia/)
+-   <a href="mailto:tk2535550189@gmail.com"><img src="./assets/icons/email.svg" width="16" height="16" alt="Email" /></a> Email: [tk2535550189@gmail.com](mailto:tk2535550189@gmail.com)
 
 ---
 
