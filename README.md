@@ -42,14 +42,14 @@
 <!-- 编码时长统计表 -->
 
 <div align="center">
-  <a href="https://codestats.net/users/tkzzzzzz6" target="_blank" style="text-decoration: none; display: inline-block;">
-    <img src='https://codestats-readme.wegfan.cn/history-graph/tkzzzzzz6?width=560&height=240&timezone=08:00&days=365&max_languages=9&language_colors=%5B%228ecae6%22,%22219ebc%22,%2200b4d8%22,%2248cae4%22,%2290e0ef%22,%22ffd166%22,%22f4d35e%22,%22a3e635%22,%2234d399%22,%22fb7185%22%5D&bg_color=0f2027&text_color=e6f1f5&grid_color=203a43' alt="Code::Stats History Graph" style="border-radius: 12px; box-shadow: 0 4px 8px rgba(0,0,0,0.2); width: 100%; max-width: 360px;" />
+  <a href="https://codestats.net/users/tkzzzzzz6">
+    <img src="./assets/codestats.svg" width="360" alt="Code::Stats History Graph" />
   </a>
 </div>
 
 <div align="center">
-  <a href="https://codestats.net/users/tkzzzzzz6" target="_blank" style="text-decoration: none; display: inline-block;">
-    <img src='https://github-readme-stats.hackclub.dev/api/wakatime?username=15679&api_domain=hackatime.hackclub.com&theme=blue-green&custom_title=Coding%20Time&layout=compact&cache_seconds=3600&langs_count=9&hide=Other,json,yaml,toml,text' alt="Code::Stats History Graph" style="border-radius: 12px; box-shadow: 0 4px 8px rgba(0,0,0,0.2); width: 100%; max-width: 360px;" />
+  <a href="https://hackatime.hackclub.com/">
+    <img src="./assets/hackatime.svg" width="360" alt="Hackatime Coding Time" />
   </a>
 </div>
 

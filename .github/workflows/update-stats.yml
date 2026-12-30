@@ -1,0 +1,57 @@
+name: Update Profile Stats
+
+on:
+  schedule:
+    - cron: "0 */4 * * *" # 每 4 小时更新一次
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-stats
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Fetch SVG cards
+        run: |
+          mkdir -p assets
+
+          fetch_svg() {
+            url="$1"
+            out="$2"
+            viewbox="${3:-}"
+            tmp="$(mktemp)"
+            if curl -fsSL --retry 3 --retry-delay 5 --max-time 60 "$url" -o "$tmp" \
+               && python3 -c 'import re,sys,xml.etree.ElementTree as ET; p,vb=sys.argv[1],sys.argv[2]; s=open(p,encoding="utf-8").read(); r=ET.fromstring(s); assert r.tag.endswith("svg"); s2=re.sub(r"<svg(?=\s)",f"<svg viewBox=\"{vb}\"",s,count=1) if (vb and "viewBox" not in r.attrib) else s; s2!=s and open(p,"w",encoding="utf-8").write(s2)' "$tmp" "$viewbox"; then
+              mv "$tmp" "$out"
+            else
+              echo "Skip updating $out (fetch failed or invalid SVG)"
+              rm -f "$tmp"
+            fi
+          }
+
+          fetch_svg \
+            'https://codestats-readme.wegfan.cn/history-graph/tkzzzzzz6?width=560&height=240&timezone=08:00&history_days=30&max_languages=9&language_colors=%5B%228ecae6%22,%22219ebc%22,%2200b4d8%22,%2248cae4%22,%2290e0ef%22,%22ffd166%22,%22f4d35e%22,%22a3e635%22,%2234d399%22,%22fb7185%22%5D&bg_color=0f2027&text_color=e6f1f5&grid_color=203a43' \
+            'assets/codestats.svg' \
+            '0 0 560 240'
+
+          fetch_svg \
+            'https://github-readme-stats.hackclub.dev/api/wakatime?username=15679&api_domain=hackatime.hackclub.com&theme=blue-green&custom_title=Coding%20Time&layout=compact&cache_seconds=3600&langs_count=9&hide=Other,json,yaml,toml,text' \
+            'assets/hackatime.svg'
+
+      - name: Commit updated SVGs
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/*.svg
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: update coding stats"
+            git pull --rebase origin main
+            git push
+          fi
