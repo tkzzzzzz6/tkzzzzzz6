@@ -2,9 +2,9 @@
 <style>text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }</style>
 <rect x="26.0" y="16.0" width="28" height="28" rx="8" fill="#173444"/><g transform="translate(32.00,22.00) scale(0.6667)" fill="none" stroke="#38bdf8" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"/></g>
 <text x="63" y="29" font-size="15.5" font-weight="700" fill="#f8fafc">Code::Stats</text><text x="63" y="43" font-size="10.5" fill="#7d99a8">365-day activity · 30-day languages</text>
-<rect x="702.2" y="18.0" width="111.8" height="24" rx="12" fill="#212945"/><g transform="translate(711.17,24.00) scale(0.5000)" fill="none" stroke="#a78bfa" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v3"/><path d="M16 2v3"/><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/></g><text x="728.2" y="33.8" font-size="11"><tspan font-weight="700" fill="#a78bfa">281</tspan><tspan dx="3.5" font-size="10.5" font-weight="500" fill="#b7bce0">active days</tspan></text>
-<rect x="581.2" y="18.0" width="113.0" height="24" rx="12" fill="#12342c"/><g transform="translate(590.19,24.00) scale(0.5000)" fill="none" stroke="#34d399" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 7h6v6"/><path d="m22 7-8.5 8.5-5-5L2 17"/></g><text x="607.2" y="33.8" font-size="11"><tspan font-weight="700" fill="#34d399">+23,701</tspan><tspan dx="3.5" font-size="10.5" font-weight="500" fill="#86cbb6">30d XP</tspan></text>
-<rect x="446.7" y="18.0" width="126.5" height="24" rx="12" fill="#153244"/><g transform="translate(455.74,24.00) scale(0.5000)" fill="none" stroke="#38bdf8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15.914 4a1.5 1.5 0 0 0-2.474-1.561l-9 9A1.5 1.5 0 0 0 5.5 14h4.002a.5.5 0 0 1 .471.666L8.086 20a1.5 1.5 0 0 0 2.475 1.56l9-9A1.5 1.5 0 0 0 18.5 10h-3.997a.5.5 0 0 1-.472-.667z"/></g><text x="472.7" y="33.8" font-size="11"><tspan font-weight="700" fill="#38bdf8">1,689,053</tspan><tspan dx="3.5" font-size="10.5" font-weight="500" fill="#93c5d9">total XP</tspan></text>
+<rect x="702.2" y="18.0" width="111.8" height="24" rx="12" fill="#212945"/><g transform="translate(711.17,24.00) scale(0.5000)" fill="none" stroke="#a78bfa" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v3"/><path d="M16 2v3"/><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/></g><text x="728.2" y="33.8" font-size="11"><tspan font-weight="700" fill="#a78bfa">280</tspan><tspan dx="3.5" font-size="10.5" font-weight="500" fill="#b7bce0">active days</tspan></text>
+<rect x="581.2" y="18.0" width="113.0" height="24" rx="12" fill="#12342c"/><g transform="translate(590.19,24.00) scale(0.5000)" fill="none" stroke="#34d399" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 7h6v6"/><path d="m22 7-8.5 8.5-5-5L2 17"/></g><text x="607.2" y="33.8" font-size="11"><tspan font-weight="700" fill="#34d399">+23,018</tspan><tspan dx="3.5" font-size="10.5" font-weight="500" fill="#86cbb6">30d XP</tspan></text>
+<rect x="446.7" y="18.0" width="126.5" height="24" rx="12" fill="#153244"/><g transform="translate(455.74,24.00) scale(0.5000)" fill="none" stroke="#38bdf8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15.914 4a1.5 1.5 0 0 0-2.474-1.561l-9 9A1.5 1.5 0 0 0 5.5 14h4.002a.5.5 0 0 1 .471.666L8.086 20a1.5 1.5 0 0 0 2.475 1.56l9-9A1.5 1.5 0 0 0 18.5 10h-3.997a.5.5 0 0 1-.472-.667z"/></g><text x="472.7" y="33.8" font-size="11"><tspan font-weight="700" fill="#38bdf8">1,689,106</tspan><tspan dx="3.5" font-size="10.5" font-weight="500" fill="#93c5d9">total XP</tspan></text>
 <text x="60.0" y="67" font-size="10" font-weight="500" fill="#8aa4b3">Jan</text>
 <text x="117.1" y="67" font-size="10" font-weight="500" fill="#8aa4b3">Feb</text>
 <text x="174.2" y="67" font-size="10" font-weight="500" fill="#8aa4b3">Mar</text>
@@ -161,7 +161,7 @@
 <rect x="331.3" y="145.4" width="11.5" height="11.5" rx="2.4" fill="#a5f3fc"><title>2026-05-16: 12,275 XP</title></rect>
 <rect x="331.3" y="159.7" width="11.5" height="11.5" rx="2.4" fill="#38bdf8"><title>2026-05-17: 7,162 XP</title></rect>
 <rect x="345.6" y="74.0" width="11.5" height="11.5" rx="2.4" fill="#a5f3fc"><title>2026-05-18: 13,872 XP</title></rect>
-<rect x="345.6" y="88.3" width="11.5" height="11.5" rx="2.4" fill="#38bdf8"><title>2026-05-19: 7,615 XP</title></rect>
+<rect x="345.6" y="88.3" width="11.5" height="11.5" rx="2.4" fill="#a5f3fc"><title>2026-05-19: 7,615 XP</title></rect>
 <rect x="345.6" y="102.6" width="11.5" height="11.5" rx="2.4" fill="#38bdf8"><title>2026-05-20: 5,052 XP</title></rect>
 <rect x="345.6" y="116.8" width="11.5" height="11.5" rx="2.4" fill="#a5f3fc"><title>2026-05-21: 15,035 XP</title></rect>
 <rect x="345.6" y="131.1" width="11.5" height="11.5" rx="2.4" fill="#a5f3fc"><title>2026-05-22: 12,625 XP</title></rect>
@@ -386,7 +386,8 @@
 <rect x="788.2" y="159.7" width="11.5" height="11.5" rx="2.4" fill="#21637e"><title>2026-12-27: 59 XP</title></rect>
 <rect x="802.5" y="74.0" width="11.5" height="11.5" rx="2.4" fill="#258eb5"><title>2026-12-28: 1,598 XP</title></rect>
 <rect x="802.5" y="88.3" width="11.5" height="11.5" rx="2.4" fill="#21637e"><title>2026-12-29: 167 XP</title></rect>
-<rect x="802.5" y="102.6" width="11.5" height="11.5" rx="2.4" fill="#21637e"><title>2026-12-30: 7 XP</title></rect>
+<rect x="802.5" y="102.6" width="11.5" height="11.5" rx="2.4" fill="#21637e"><title>2026-12-30: 60 XP</title></rect>
+<rect x="802.5" y="116.8" width="11.5" height="11.5" rx="2.4" fill="#223c4a"><title>2026-12-31: 0 XP</title></rect>
 <text x="721.5" y="186.5" text-anchor="end" font-size="9.5" fill="#8aa4b3">Less</text>
 <rect x="726.5" y="178.0" width="10" height="10" rx="2.2" fill="#223c4a"/>
 <rect x="739.5" y="178.0" width="10" height="10" rx="2.2" fill="#21637e"/>
@@ -400,137 +401,131 @@
 <line x1="68" y1="271.0" x2="814" y2="271.0" stroke="#325567" stroke-width="1.6" stroke-dasharray="4 3"/><text x="60" y="274.5" text-anchor="end" font-size="9.5" font-weight="600" fill="#8aa4b3">2,000</text>
 <line x1="68" y1="225.0" x2="814" y2="225.0" stroke="#325567" stroke-width="1.6" stroke-dasharray="4 3"/><text x="60" y="228.5" text-anchor="end" font-size="9.5" font-weight="600" fill="#8aa4b3">4,000</text>
 <line x1="68" y1="225" x2="68" y2="318" stroke="#4e7a90" stroke-width="2.0" stroke-linecap="square"/>
-<rect x="72.0" y="302.4" width="16.9" height="14.6" fill="#22d3ee"><title>2026-12-01 · C++: 636 XP</title></rect>
-<rect x="72.0" y="300.4" width="16.9" height="2.0" fill="#a78bfa"><title>2026-12-01 · Plain text: 86 XP</title></rect>
-<rect x="72.0" y="300.3" width="16.9" height="0.5" fill="#fb7185"><title>2026-12-01 · scminput: 2 XP</title></rect>
-<rect x="72.0" y="300.1" width="16.9" height="0.5" fill="#34d399"><title>2026-12-01 · Terminal (Zsh): 9 XP</title></rect>
-<rect x="72.0" y="300.1" width="16.9" height="0.5" fill="#a3e635"><title>2026-12-01 · JSON: 1 XP</title></rect>
-<rect x="72.0" y="300.1" width="16.9" height="0.5" fill="#647c8a"><title>2026-12-01 · Others: 2 XP</title></rect>
-<rect x="96.8" y="310.4" width="16.9" height="6.6" fill="#22d3ee"><title>2026-12-02 · C++: 287 XP</title></rect>
-<rect x="96.8" y="266.1" width="16.9" height="44.3" fill="#a78bfa"><title>2026-12-02 · Plain text: 1,925 XP</title></rect>
-<rect x="96.8" y="260.0" width="16.9" height="6.2" fill="#60a5fa"><title>2026-12-02 · Markdown: 268 XP</title></rect>
-<rect x="96.8" y="257.7" width="16.9" height="2.2" fill="#fb7185"><title>2026-12-02 · scminput: 97 XP</title></rect>
-<rect x="96.8" y="254.6" width="16.9" height="3.1" fill="#c084fc"><title>2026-12-02 · ssh_config: 136 XP</title></rect>
-<rect x="96.8" y="253.7" width="16.9" height="0.9" fill="#a3e635"><title>2026-12-02 · JSON: 41 XP</title></rect>
-<path d="M96.8,253.7 L96.8,252.8 Q96.8,250.3 99.3,250.3 L111.3,250.3 Q113.8,250.3 113.8,252.8 L113.8,253.7 Z" fill="#647c8a"><title>2026-12-02 · Others: 145 XP</title></path>
-<rect x="121.7" y="313.3" width="16.9" height="3.7" fill="#a78bfa"><title>2026-12-03 · Plain text: 163 XP</title></rect>
-<rect x="121.7" y="310.9" width="16.9" height="2.3" fill="#60a5fa"><title>2026-12-03 · Markdown: 102 XP</title></rect>
-<rect x="121.7" y="309.4" width="16.9" height="1.5" fill="#fb7185"><title>2026-12-03 · scminput: 67 XP</title></rect>
-<rect x="121.7" y="307.8" width="16.9" height="1.6" fill="#c084fc"><title>2026-12-03 · ssh_config: 69 XP</title></rect>
-<rect x="121.7" y="307.6" width="16.9" height="0.5" fill="#34d399"><title>2026-12-03 · Terminal (Zsh): 6 XP</title></rect>
-<rect x="121.7" y="307.6" width="16.9" height="0.5" fill="#a3e635"><title>2026-12-03 · JSON: 1 XP</title></rect>
-<rect x="121.7" y="307.6" width="16.9" height="0.5" fill="#fb923c"><title>2026-12-03 · LaTeX: 2 XP</title></rect>
-<rect x="121.7" y="306.6" width="16.9" height="0.9" fill="#647c8a"><title>2026-12-03 · Others: 40 XP</title></rect>
-<rect x="146.6" y="316.5" width="16.9" height="0.5" fill="#60a5fa"><title>2026-12-04 · Markdown: 23 XP</title></rect>
-<rect x="146.6" y="315.9" width="16.9" height="0.5" fill="#fb7185"><title>2026-12-04 · scminput: 23 XP</title></rect>
-<rect x="196.3" y="311.3" width="16.9" height="5.7" fill="#22d3ee"><title>2026-12-06 · C++: 247 XP</title></rect>
-<rect x="196.3" y="308.1" width="16.9" height="3.2" fill="#a78bfa"><title>2026-12-06 · Plain text: 139 XP</title></rect>
-<rect x="196.3" y="299.8" width="16.9" height="8.3" fill="#60a5fa"><title>2026-12-06 · Markdown: 362 XP</title></rect>
-<rect x="196.3" y="299.5" width="16.9" height="0.5" fill="#fb7185"><title>2026-12-06 · scminput: 12 XP</title></rect>
-<rect x="196.3" y="299.4" width="16.9" height="0.5" fill="#fb923c"><title>2026-12-06 · LaTeX: 4 XP</title></rect>
-<rect x="221.2" y="316.9" width="16.9" height="0.5" fill="#a78bfa"><title>2026-12-07 · Plain text: 4 XP</title></rect>
-<rect x="221.2" y="316.6" width="16.9" height="0.5" fill="#60a5fa"><title>2026-12-07 · Markdown: 15 XP</title></rect>
-<rect x="221.2" y="316.1" width="16.9" height="0.5" fill="#fb7185"><title>2026-12-07 · scminput: 22 XP</title></rect>
-<rect x="221.2" y="316.0" width="16.9" height="0.5" fill="#fb923c"><title>2026-12-07 · LaTeX: 1 XP</title></rect>
-<rect x="221.2" y="315.5" width="16.9" height="0.5" fill="#647c8a"><title>2026-12-07 · Others: 23 XP</title></rect>
-<rect x="246.0" y="315.0" width="16.9" height="2.0" fill="#a78bfa"><title>2026-12-08 · Plain text: 88 XP</title></rect>
-<rect x="246.0" y="314.7" width="16.9" height="0.5" fill="#60a5fa"><title>2026-12-08 · Markdown: 10 XP</title></rect>
-<rect x="246.0" y="314.5" width="16.9" height="0.5" fill="#fb7185"><title>2026-12-08 · scminput: 11 XP</title></rect>
-<rect x="246.0" y="312.7" width="16.9" height="1.8" fill="#c084fc"><title>2026-12-08 · ssh_config: 77 XP</title></rect>
-<rect x="246.0" y="312.4" width="16.9" height="0.5" fill="#fb923c"><title>2026-12-08 · LaTeX: 14 XP</title></rect>
-<rect x="270.9" y="315.1" width="16.9" height="1.9" fill="#a78bfa"><title>2026-12-09 · Plain text: 81 XP</title></rect>
-<rect x="270.9" y="315.1" width="16.9" height="0.5" fill="#fb7185"><title>2026-12-09 · scminput: 2 XP</title></rect>
-<rect x="270.9" y="315.0" width="16.9" height="0.5" fill="#fb923c"><title>2026-12-09 · LaTeX: 4 XP</title></rect>
-<rect x="295.8" y="317.0" width="16.9" height="0.5" fill="#647c8a"><title>2026-12-10 · Others: 1 XP</title></rect>
-<rect x="345.5" y="289.3" width="16.9" height="27.7" fill="#22d3ee"><title>2026-12-12 · C++: 1,205 XP</title></rect>
-<rect x="345.5" y="279.9" width="16.9" height="9.4" fill="#a78bfa"><title>2026-12-12 · Plain text: 408 XP</title></rect>
-<rect x="345.5" y="279.6" width="16.9" height="0.5" fill="#fb7185"><title>2026-12-12 · scminput: 13 XP</title></rect>
-<rect x="345.5" y="277.8" width="16.9" height="1.8" fill="#c084fc"><title>2026-12-12 · ssh_config: 78 XP</title></rect>
-<rect x="345.5" y="276.8" width="16.9" height="1.0" fill="#a3e635"><title>2026-12-12 · JSON: 43 XP</title></rect>
-<rect x="345.5" y="276.5" width="16.9" height="0.5" fill="#647c8a"><title>2026-12-12 · Others: 13 XP</title></rect>
-<rect x="370.4" y="271.1" width="16.9" height="45.9" fill="#22d3ee"><title>2026-12-13 · C++: 1,996 XP</title></rect>
-<rect x="370.4" y="270.4" width="16.9" height="0.7" fill="#a78bfa"><title>2026-12-13 · Plain text: 32 XP</title></rect>
-<rect x="370.4" y="270.2" width="16.9" height="0.5" fill="#60a5fa"><title>2026-12-13 · Markdown: 5 XP</title></rect>
-<rect x="370.4" y="269.7" width="16.9" height="0.6" fill="#fb7185"><title>2026-12-13 · scminput: 24 XP</title></rect>
-<rect x="370.4" y="269.2" width="16.9" height="0.5" fill="#a3e635"><title>2026-12-13 · JSON: 20 XP</title></rect>
-<rect x="370.4" y="267.8" width="16.9" height="1.4" fill="#647c8a"><title>2026-12-13 · Others: 62 XP</title></rect>
-<rect x="395.2" y="260.1" width="16.9" height="56.9" fill="#22d3ee"><title>2026-12-14 · C++: 2,474 XP</title></rect>
-<rect x="395.2" y="254.2" width="16.9" height="5.9" fill="#a78bfa"><title>2026-12-14 · Plain text: 255 XP</title></rect>
-<rect x="395.2" y="253.9" width="16.9" height="0.5" fill="#fb7185"><title>2026-12-14 · scminput: 14 XP</title></rect>
-<rect x="395.2" y="253.1" width="16.9" height="0.8" fill="#c084fc"><title>2026-12-14 · ssh_config: 35 XP</title></rect>
-<rect x="395.2" y="251.9" width="16.9" height="1.2" fill="#647c8a"><title>2026-12-14 · Others: 51 XP</title></rect>
-<rect x="420.1" y="289.0" width="16.9" height="28.0" fill="#22d3ee"><title>2026-12-15 · C++: 1,219 XP</title></rect>
-<rect x="420.1" y="288.0" width="16.9" height="1.0" fill="#a78bfa"><title>2026-12-15 · Plain text: 44 XP</title></rect>
-<rect x="420.1" y="287.7" width="16.9" height="0.5" fill="#60a5fa"><title>2026-12-15 · Markdown: 12 XP</title></rect>
-<rect x="420.1" y="287.2" width="16.9" height="0.5" fill="#fb7185"><title>2026-12-15 · scminput: 19 XP</title></rect>
-<rect x="420.1" y="287.1" width="16.9" height="0.5" fill="#a3e635"><title>2026-12-15 · JSON: 8 XP</title></rect>
-<rect x="420.1" y="287.0" width="16.9" height="0.5" fill="#fb923c"><title>2026-12-15 · LaTeX: 1 XP</title></rect>
-<rect x="445.0" y="291.6" width="16.9" height="25.4" fill="#22d3ee"><title>2026-12-16 · C++: 1,104 XP</title></rect>
-<rect x="445.0" y="290.4" width="16.9" height="1.2" fill="#a78bfa"><title>2026-12-16 · Plain text: 51 XP</title></rect>
-<rect x="445.0" y="289.3" width="16.9" height="1.2" fill="#60a5fa"><title>2026-12-16 · Markdown: 50 XP</title></rect>
-<rect x="445.0" y="288.8" width="16.9" height="0.5" fill="#fb7185"><title>2026-12-16 · scminput: 20 XP</title></rect>
-<rect x="445.0" y="288.6" width="16.9" height="0.5" fill="#34d399"><title>2026-12-16 · Terminal (Zsh): 8 XP</title></rect>
-<rect x="445.0" y="288.5" width="16.9" height="0.5" fill="#fb923c"><title>2026-12-16 · LaTeX: 6 XP</title></rect>
-<rect x="445.0" y="288.1" width="16.9" height="0.5" fill="#647c8a"><title>2026-12-16 · Others: 18 XP</title></rect>
-<rect x="469.8" y="314.6" width="16.9" height="2.4" fill="#a78bfa"><title>2026-12-17 · Plain text: 104 XP</title></rect>
-<rect x="469.8" y="314.6" width="16.9" height="0.5" fill="#60a5fa"><title>2026-12-17 · Markdown: 1 XP</title></rect>
-<rect x="469.8" y="314.4" width="16.9" height="0.5" fill="#fb7185"><title>2026-12-17 · scminput: 8 XP</title></rect>
-<rect x="469.8" y="314.3" width="16.9" height="0.5" fill="#fb923c"><title>2026-12-17 · LaTeX: 6 XP</title></rect>
-<rect x="569.3" y="316.8" width="16.9" height="0.5" fill="#a78bfa"><title>2026-12-21 · Plain text: 10 XP</title></rect>
-<rect x="569.3" y="316.6" width="16.9" height="0.5" fill="#fb7185"><title>2026-12-21 · scminput: 6 XP</title></rect>
-<rect x="569.3" y="316.5" width="16.9" height="0.5" fill="#fb923c"><title>2026-12-21 · LaTeX: 5 XP</title></rect>
-<rect x="569.3" y="316.4" width="16.9" height="0.5" fill="#647c8a"><title>2026-12-21 · Others: 5 XP</title></rect>
-<rect x="594.2" y="272.3" width="16.9" height="44.7" fill="#22d3ee"><title>2026-12-22 · C++: 1,942 XP</title></rect>
-<rect x="594.2" y="272.0" width="16.9" height="0.5" fill="#a78bfa"><title>2026-12-22 · Plain text: 14 XP</title></rect>
-<rect x="594.2" y="271.2" width="16.9" height="0.9" fill="#fb7185"><title>2026-12-22 · scminput: 37 XP</title></rect>
-<rect x="594.2" y="270.1" width="16.9" height="1.0" fill="#c084fc"><title>2026-12-22 · ssh_config: 45 XP</title></rect>
-<rect x="594.2" y="270.0" width="16.9" height="0.5" fill="#34d399"><title>2026-12-22 · Terminal (Zsh): 4 XP</title></rect>
-<rect x="594.2" y="269.8" width="16.9" height="0.5" fill="#a3e635"><title>2026-12-22 · JSON: 9 XP</title></rect>
-<rect x="594.2" y="269.0" width="16.9" height="0.8" fill="#fb923c"><title>2026-12-22 · LaTeX: 34 XP</title></rect>
-<rect x="594.2" y="267.0" width="16.9" height="2.0" fill="#647c8a"><title>2026-12-22 · Others: 88 XP</title></rect>
-<rect x="619.0" y="285.6" width="16.9" height="31.4" fill="#22d3ee"><title>2026-12-23 · C++: 1,365 XP</title></rect>
-<rect x="619.0" y="285.0" width="16.9" height="0.6" fill="#a78bfa"><title>2026-12-23 · Plain text: 27 XP</title></rect>
-<rect x="619.0" y="284.6" width="16.9" height="0.5" fill="#fb7185"><title>2026-12-23 · scminput: 16 XP</title></rect>
-<rect x="619.0" y="282.9" width="16.9" height="1.7" fill="#34d399"><title>2026-12-23 · Terminal (Zsh): 76 XP</title></rect>
-<rect x="619.0" y="282.8" width="16.9" height="0.5" fill="#a3e635"><title>2026-12-23 · JSON: 2 XP</title></rect>
-<rect x="619.0" y="282.2" width="16.9" height="0.6" fill="#fb923c"><title>2026-12-23 · LaTeX: 26 XP</title></rect>
-<rect x="619.0" y="281.9" width="16.9" height="0.5" fill="#647c8a"><title>2026-12-23 · Others: 15 XP</title></rect>
-<rect x="643.9" y="279.6" width="16.9" height="37.4" fill="#22d3ee"><title>2026-12-24 · C++: 1,624 XP</title></rect>
-<rect x="643.9" y="279.5" width="16.9" height="0.5" fill="#a78bfa"><title>2026-12-24 · Plain text: 5 XP</title></rect>
-<rect x="643.9" y="279.2" width="16.9" height="0.5" fill="#fb7185"><title>2026-12-24 · scminput: 14 XP</title></rect>
-<rect x="643.9" y="279.1" width="16.9" height="0.5" fill="#a3e635"><title>2026-12-24 · JSON: 4 XP</title></rect>
-<rect x="643.9" y="279.1" width="16.9" height="0.5" fill="#fb923c"><title>2026-12-24 · LaTeX: 2 XP</title></rect>
-<rect x="668.8" y="316.9" width="16.9" height="0.5" fill="#fb7185"><title>2026-12-25 · scminput: 6 XP</title></rect>
-<rect x="693.6" y="275.1" width="16.9" height="41.9" fill="#22d3ee"><title>2026-12-26 · C++: 1,821 XP</title></rect>
-<rect x="693.6" y="275.0" width="16.9" height="0.5" fill="#a78bfa"><title>2026-12-26 · Plain text: 3 XP</title></rect>
-<rect x="693.6" y="274.9" width="16.9" height="0.5" fill="#fb7185"><title>2026-12-26 · scminput: 7 XP</title></rect>
-<rect x="693.6" y="274.8" width="16.9" height="0.5" fill="#fb923c"><title>2026-12-26 · LaTeX: 2 XP</title></rect>
-<rect x="718.5" y="316.7" width="16.9" height="0.5" fill="#a78bfa"><title>2026-12-27 · Plain text: 12 XP</title></rect>
-<rect x="718.5" y="316.3" width="16.9" height="0.5" fill="#fb7185"><title>2026-12-27 · scminput: 18 XP</title></rect>
-<rect x="718.5" y="316.3" width="16.9" height="0.5" fill="#a3e635"><title>2026-12-27 · JSON: 2 XP</title></rect>
-<rect x="718.5" y="315.7" width="16.9" height="0.6" fill="#fb923c"><title>2026-12-27 · LaTeX: 26 XP</title></rect>
-<rect x="718.5" y="315.6" width="16.9" height="0.5" fill="#647c8a"><title>2026-12-27 · Others: 2 XP</title></rect>
-<rect x="743.4" y="282.6" width="16.9" height="34.4" fill="#22d3ee"><title>2026-12-28 · C++: 1,495 XP</title></rect>
-<rect x="743.4" y="282.5" width="16.9" height="0.5" fill="#a78bfa"><title>2026-12-28 · Plain text: 6 XP</title></rect>
-<rect x="743.4" y="280.6" width="16.9" height="1.9" fill="#60a5fa"><title>2026-12-28 · Markdown: 82 XP</title></rect>
-<rect x="743.4" y="280.5" width="16.9" height="0.5" fill="#fb7185"><title>2026-12-28 · scminput: 6 XP</title></rect>
-<rect x="743.4" y="280.3" width="16.9" height="0.5" fill="#a3e635"><title>2026-12-28 · JSON: 6 XP</title></rect>
-<rect x="743.4" y="280.2" width="16.9" height="0.5" fill="#fb923c"><title>2026-12-28 · LaTeX: 3 XP</title></rect>
-<rect x="768.2" y="316.8" width="16.9" height="0.5" fill="#60a5fa"><title>2026-12-29 · Markdown: 10 XP</title></rect>
-<rect x="768.2" y="316.5" width="16.9" height="0.5" fill="#fb7185"><title>2026-12-29 · scminput: 10 XP</title></rect>
-<rect x="768.2" y="313.6" width="16.9" height="2.9" fill="#34d399"><title>2026-12-29 · Terminal (Zsh): 127 XP</title></rect>
-<rect x="768.2" y="313.2" width="16.9" height="0.5" fill="#a3e635"><title>2026-12-29 · JSON: 17 XP</title></rect>
-<rect x="768.2" y="313.2" width="16.9" height="0.5" fill="#647c8a"><title>2026-12-29 · Others: 3 XP</title></rect>
-<rect x="793.1" y="316.9" width="16.9" height="0.5" fill="#60a5fa"><title>2026-12-30 · Markdown: 5 XP</title></rect>
-<rect x="793.1" y="316.9" width="16.9" height="0.5" fill="#34d399"><title>2026-12-30 · Terminal (Zsh): 1 XP</title></rect>
-<rect x="793.1" y="316.8" width="16.9" height="0.5" fill="#647c8a"><title>2026-12-30 · Others: 1 XP</title></rect>
-<text x="80.4" y="333" text-anchor="middle" font-size="9.5" font-weight="600" fill="#8aa4b3">Dec 1</text>
-<text x="204.8" y="333" text-anchor="middle" font-size="9.5" font-weight="600" fill="#8aa4b3">Dec 6</text>
-<text x="329.1" y="333" text-anchor="middle" font-size="9.5" font-weight="600" fill="#8aa4b3">Dec 11</text>
-<text x="453.4" y="333" text-anchor="middle" font-size="9.5" font-weight="600" fill="#8aa4b3">Dec 16</text>
-<text x="577.8" y="333" text-anchor="middle" font-size="9.5" font-weight="600" fill="#8aa4b3">Dec 21</text>
-<text x="702.1" y="333" text-anchor="middle" font-size="9.5" font-weight="600" fill="#8aa4b3">Dec 26</text>
-<text x="801.6" y="333" text-anchor="middle" font-size="9.5" font-weight="600" fill="#8aa4b3">Dec 30</text>
+<rect x="72.0" y="310.4" width="16.9" height="6.6" fill="#22d3ee"><title>2026-12-02 · C++: 287 XP</title></rect>
+<rect x="72.0" y="266.1" width="16.9" height="44.3" fill="#a78bfa"><title>2026-12-02 · Plain text: 1,925 XP</title></rect>
+<rect x="72.0" y="260.0" width="16.9" height="6.2" fill="#60a5fa"><title>2026-12-02 · Markdown: 268 XP</title></rect>
+<rect x="72.0" y="257.7" width="16.9" height="2.2" fill="#fb7185"><title>2026-12-02 · scminput: 97 XP</title></rect>
+<rect x="72.0" y="254.6" width="16.9" height="3.1" fill="#c084fc"><title>2026-12-02 · ssh_config: 136 XP</title></rect>
+<rect x="72.0" y="253.7" width="16.9" height="0.9" fill="#a3e635"><title>2026-12-02 · JSON: 41 XP</title></rect>
+<path d="M72.0,253.7 L72.0,252.8 Q72.0,250.3 74.5,250.3 L86.4,250.3 Q88.9,250.3 88.9,252.8 L88.9,253.7 Z" fill="#647c8a"><title>2026-12-02 · Others: 145 XP</title></path>
+<rect x="96.8" y="313.3" width="16.9" height="3.7" fill="#a78bfa"><title>2026-12-03 · Plain text: 163 XP</title></rect>
+<rect x="96.8" y="310.9" width="16.9" height="2.3" fill="#60a5fa"><title>2026-12-03 · Markdown: 102 XP</title></rect>
+<rect x="96.8" y="309.4" width="16.9" height="1.5" fill="#fb7185"><title>2026-12-03 · scminput: 67 XP</title></rect>
+<rect x="96.8" y="307.8" width="16.9" height="1.6" fill="#c084fc"><title>2026-12-03 · ssh_config: 69 XP</title></rect>
+<rect x="96.8" y="307.6" width="16.9" height="0.5" fill="#34d399"><title>2026-12-03 · Terminal (Zsh): 6 XP</title></rect>
+<rect x="96.8" y="307.6" width="16.9" height="0.5" fill="#a3e635"><title>2026-12-03 · JSON: 1 XP</title></rect>
+<rect x="96.8" y="307.6" width="16.9" height="0.5" fill="#fb923c"><title>2026-12-03 · LaTeX: 2 XP</title></rect>
+<rect x="96.8" y="306.6" width="16.9" height="0.9" fill="#647c8a"><title>2026-12-03 · Others: 40 XP</title></rect>
+<rect x="121.7" y="316.5" width="16.9" height="0.5" fill="#60a5fa"><title>2026-12-04 · Markdown: 23 XP</title></rect>
+<rect x="121.7" y="315.9" width="16.9" height="0.5" fill="#fb7185"><title>2026-12-04 · scminput: 23 XP</title></rect>
+<rect x="171.4" y="311.3" width="16.9" height="5.7" fill="#22d3ee"><title>2026-12-06 · C++: 247 XP</title></rect>
+<rect x="171.4" y="308.1" width="16.9" height="3.2" fill="#a78bfa"><title>2026-12-06 · Plain text: 139 XP</title></rect>
+<rect x="171.4" y="299.8" width="16.9" height="8.3" fill="#60a5fa"><title>2026-12-06 · Markdown: 362 XP</title></rect>
+<rect x="171.4" y="299.5" width="16.9" height="0.5" fill="#fb7185"><title>2026-12-06 · scminput: 12 XP</title></rect>
+<rect x="171.4" y="299.4" width="16.9" height="0.5" fill="#fb923c"><title>2026-12-06 · LaTeX: 4 XP</title></rect>
+<rect x="196.3" y="316.9" width="16.9" height="0.5" fill="#a78bfa"><title>2026-12-07 · Plain text: 4 XP</title></rect>
+<rect x="196.3" y="316.6" width="16.9" height="0.5" fill="#60a5fa"><title>2026-12-07 · Markdown: 15 XP</title></rect>
+<rect x="196.3" y="316.1" width="16.9" height="0.5" fill="#fb7185"><title>2026-12-07 · scminput: 22 XP</title></rect>
+<rect x="196.3" y="316.0" width="16.9" height="0.5" fill="#fb923c"><title>2026-12-07 · LaTeX: 1 XP</title></rect>
+<rect x="196.3" y="315.5" width="16.9" height="0.5" fill="#647c8a"><title>2026-12-07 · Others: 23 XP</title></rect>
+<rect x="221.2" y="315.0" width="16.9" height="2.0" fill="#a78bfa"><title>2026-12-08 · Plain text: 88 XP</title></rect>
+<rect x="221.2" y="314.7" width="16.9" height="0.5" fill="#60a5fa"><title>2026-12-08 · Markdown: 10 XP</title></rect>
+<rect x="221.2" y="314.5" width="16.9" height="0.5" fill="#fb7185"><title>2026-12-08 · scminput: 11 XP</title></rect>
+<rect x="221.2" y="312.7" width="16.9" height="1.8" fill="#c084fc"><title>2026-12-08 · ssh_config: 77 XP</title></rect>
+<rect x="221.2" y="312.4" width="16.9" height="0.5" fill="#fb923c"><title>2026-12-08 · LaTeX: 14 XP</title></rect>
+<rect x="246.0" y="315.1" width="16.9" height="1.9" fill="#a78bfa"><title>2026-12-09 · Plain text: 81 XP</title></rect>
+<rect x="246.0" y="315.1" width="16.9" height="0.5" fill="#fb7185"><title>2026-12-09 · scminput: 2 XP</title></rect>
+<rect x="246.0" y="315.0" width="16.9" height="0.5" fill="#fb923c"><title>2026-12-09 · LaTeX: 4 XP</title></rect>
+<rect x="270.9" y="317.0" width="16.9" height="0.5" fill="#647c8a"><title>2026-12-10 · Others: 1 XP</title></rect>
+<rect x="320.6" y="289.3" width="16.9" height="27.7" fill="#22d3ee"><title>2026-12-12 · C++: 1,205 XP</title></rect>
+<rect x="320.6" y="279.9" width="16.9" height="9.4" fill="#a78bfa"><title>2026-12-12 · Plain text: 408 XP</title></rect>
+<rect x="320.6" y="279.6" width="16.9" height="0.5" fill="#fb7185"><title>2026-12-12 · scminput: 13 XP</title></rect>
+<rect x="320.6" y="277.8" width="16.9" height="1.8" fill="#c084fc"><title>2026-12-12 · ssh_config: 78 XP</title></rect>
+<rect x="320.6" y="276.8" width="16.9" height="1.0" fill="#a3e635"><title>2026-12-12 · JSON: 43 XP</title></rect>
+<rect x="320.6" y="276.5" width="16.9" height="0.5" fill="#647c8a"><title>2026-12-12 · Others: 13 XP</title></rect>
+<rect x="345.5" y="271.1" width="16.9" height="45.9" fill="#22d3ee"><title>2026-12-13 · C++: 1,996 XP</title></rect>
+<rect x="345.5" y="270.4" width="16.9" height="0.7" fill="#a78bfa"><title>2026-12-13 · Plain text: 32 XP</title></rect>
+<rect x="345.5" y="270.2" width="16.9" height="0.5" fill="#60a5fa"><title>2026-12-13 · Markdown: 5 XP</title></rect>
+<rect x="345.5" y="269.7" width="16.9" height="0.6" fill="#fb7185"><title>2026-12-13 · scminput: 24 XP</title></rect>
+<rect x="345.5" y="269.2" width="16.9" height="0.5" fill="#a3e635"><title>2026-12-13 · JSON: 20 XP</title></rect>
+<rect x="345.5" y="267.8" width="16.9" height="1.4" fill="#647c8a"><title>2026-12-13 · Others: 62 XP</title></rect>
+<rect x="370.4" y="260.1" width="16.9" height="56.9" fill="#22d3ee"><title>2026-12-14 · C++: 2,474 XP</title></rect>
+<rect x="370.4" y="254.2" width="16.9" height="5.9" fill="#a78bfa"><title>2026-12-14 · Plain text: 255 XP</title></rect>
+<rect x="370.4" y="253.9" width="16.9" height="0.5" fill="#fb7185"><title>2026-12-14 · scminput: 14 XP</title></rect>
+<rect x="370.4" y="253.1" width="16.9" height="0.8" fill="#c084fc"><title>2026-12-14 · ssh_config: 35 XP</title></rect>
+<rect x="370.4" y="251.9" width="16.9" height="1.2" fill="#647c8a"><title>2026-12-14 · Others: 51 XP</title></rect>
+<rect x="395.2" y="289.0" width="16.9" height="28.0" fill="#22d3ee"><title>2026-12-15 · C++: 1,219 XP</title></rect>
+<rect x="395.2" y="288.0" width="16.9" height="1.0" fill="#a78bfa"><title>2026-12-15 · Plain text: 44 XP</title></rect>
+<rect x="395.2" y="287.7" width="16.9" height="0.5" fill="#60a5fa"><title>2026-12-15 · Markdown: 12 XP</title></rect>
+<rect x="395.2" y="287.2" width="16.9" height="0.5" fill="#fb7185"><title>2026-12-15 · scminput: 19 XP</title></rect>
+<rect x="395.2" y="287.1" width="16.9" height="0.5" fill="#a3e635"><title>2026-12-15 · JSON: 8 XP</title></rect>
+<rect x="395.2" y="287.0" width="16.9" height="0.5" fill="#fb923c"><title>2026-12-15 · LaTeX: 1 XP</title></rect>
+<rect x="420.1" y="291.6" width="16.9" height="25.4" fill="#22d3ee"><title>2026-12-16 · C++: 1,104 XP</title></rect>
+<rect x="420.1" y="290.4" width="16.9" height="1.2" fill="#a78bfa"><title>2026-12-16 · Plain text: 51 XP</title></rect>
+<rect x="420.1" y="289.3" width="16.9" height="1.2" fill="#60a5fa"><title>2026-12-16 · Markdown: 50 XP</title></rect>
+<rect x="420.1" y="288.8" width="16.9" height="0.5" fill="#fb7185"><title>2026-12-16 · scminput: 20 XP</title></rect>
+<rect x="420.1" y="288.6" width="16.9" height="0.5" fill="#34d399"><title>2026-12-16 · Terminal (Zsh): 8 XP</title></rect>
+<rect x="420.1" y="288.5" width="16.9" height="0.5" fill="#fb923c"><title>2026-12-16 · LaTeX: 6 XP</title></rect>
+<rect x="420.1" y="288.1" width="16.9" height="0.5" fill="#647c8a"><title>2026-12-16 · Others: 18 XP</title></rect>
+<rect x="445.0" y="314.6" width="16.9" height="2.4" fill="#a78bfa"><title>2026-12-17 · Plain text: 104 XP</title></rect>
+<rect x="445.0" y="314.6" width="16.9" height="0.5" fill="#60a5fa"><title>2026-12-17 · Markdown: 1 XP</title></rect>
+<rect x="445.0" y="314.4" width="16.9" height="0.5" fill="#fb7185"><title>2026-12-17 · scminput: 8 XP</title></rect>
+<rect x="445.0" y="314.3" width="16.9" height="0.5" fill="#fb923c"><title>2026-12-17 · LaTeX: 6 XP</title></rect>
+<rect x="544.4" y="316.8" width="16.9" height="0.5" fill="#a78bfa"><title>2026-12-21 · Plain text: 10 XP</title></rect>
+<rect x="544.4" y="316.6" width="16.9" height="0.5" fill="#fb7185"><title>2026-12-21 · scminput: 6 XP</title></rect>
+<rect x="544.4" y="316.5" width="16.9" height="0.5" fill="#fb923c"><title>2026-12-21 · LaTeX: 5 XP</title></rect>
+<rect x="544.4" y="316.4" width="16.9" height="0.5" fill="#647c8a"><title>2026-12-21 · Others: 5 XP</title></rect>
+<rect x="569.3" y="272.3" width="16.9" height="44.7" fill="#22d3ee"><title>2026-12-22 · C++: 1,942 XP</title></rect>
+<rect x="569.3" y="272.0" width="16.9" height="0.5" fill="#a78bfa"><title>2026-12-22 · Plain text: 14 XP</title></rect>
+<rect x="569.3" y="271.2" width="16.9" height="0.9" fill="#fb7185"><title>2026-12-22 · scminput: 37 XP</title></rect>
+<rect x="569.3" y="270.1" width="16.9" height="1.0" fill="#c084fc"><title>2026-12-22 · ssh_config: 45 XP</title></rect>
+<rect x="569.3" y="270.0" width="16.9" height="0.5" fill="#34d399"><title>2026-12-22 · Terminal (Zsh): 4 XP</title></rect>
+<rect x="569.3" y="269.8" width="16.9" height="0.5" fill="#a3e635"><title>2026-12-22 · JSON: 9 XP</title></rect>
+<rect x="569.3" y="269.0" width="16.9" height="0.8" fill="#fb923c"><title>2026-12-22 · LaTeX: 34 XP</title></rect>
+<rect x="569.3" y="267.0" width="16.9" height="2.0" fill="#647c8a"><title>2026-12-22 · Others: 88 XP</title></rect>
+<rect x="594.2" y="285.6" width="16.9" height="31.4" fill="#22d3ee"><title>2026-12-23 · C++: 1,365 XP</title></rect>
+<rect x="594.2" y="285.0" width="16.9" height="0.6" fill="#a78bfa"><title>2026-12-23 · Plain text: 27 XP</title></rect>
+<rect x="594.2" y="284.6" width="16.9" height="0.5" fill="#fb7185"><title>2026-12-23 · scminput: 16 XP</title></rect>
+<rect x="594.2" y="282.9" width="16.9" height="1.7" fill="#34d399"><title>2026-12-23 · Terminal (Zsh): 76 XP</title></rect>
+<rect x="594.2" y="282.8" width="16.9" height="0.5" fill="#a3e635"><title>2026-12-23 · JSON: 2 XP</title></rect>
+<rect x="594.2" y="282.2" width="16.9" height="0.6" fill="#fb923c"><title>2026-12-23 · LaTeX: 26 XP</title></rect>
+<rect x="594.2" y="281.9" width="16.9" height="0.5" fill="#647c8a"><title>2026-12-23 · Others: 15 XP</title></rect>
+<rect x="619.0" y="279.6" width="16.9" height="37.4" fill="#22d3ee"><title>2026-12-24 · C++: 1,624 XP</title></rect>
+<rect x="619.0" y="279.5" width="16.9" height="0.5" fill="#a78bfa"><title>2026-12-24 · Plain text: 5 XP</title></rect>
+<rect x="619.0" y="279.2" width="16.9" height="0.5" fill="#fb7185"><title>2026-12-24 · scminput: 14 XP</title></rect>
+<rect x="619.0" y="279.1" width="16.9" height="0.5" fill="#a3e635"><title>2026-12-24 · JSON: 4 XP</title></rect>
+<rect x="619.0" y="279.1" width="16.9" height="0.5" fill="#fb923c"><title>2026-12-24 · LaTeX: 2 XP</title></rect>
+<rect x="643.9" y="316.9" width="16.9" height="0.5" fill="#fb7185"><title>2026-12-25 · scminput: 6 XP</title></rect>
+<rect x="668.8" y="275.1" width="16.9" height="41.9" fill="#22d3ee"><title>2026-12-26 · C++: 1,821 XP</title></rect>
+<rect x="668.8" y="275.0" width="16.9" height="0.5" fill="#a78bfa"><title>2026-12-26 · Plain text: 3 XP</title></rect>
+<rect x="668.8" y="274.9" width="16.9" height="0.5" fill="#fb7185"><title>2026-12-26 · scminput: 7 XP</title></rect>
+<rect x="668.8" y="274.8" width="16.9" height="0.5" fill="#fb923c"><title>2026-12-26 · LaTeX: 2 XP</title></rect>
+<rect x="693.6" y="316.7" width="16.9" height="0.5" fill="#a78bfa"><title>2026-12-27 · Plain text: 12 XP</title></rect>
+<rect x="693.6" y="316.3" width="16.9" height="0.5" fill="#fb7185"><title>2026-12-27 · scminput: 18 XP</title></rect>
+<rect x="693.6" y="316.3" width="16.9" height="0.5" fill="#a3e635"><title>2026-12-27 · JSON: 2 XP</title></rect>
+<rect x="693.6" y="315.7" width="16.9" height="0.6" fill="#fb923c"><title>2026-12-27 · LaTeX: 26 XP</title></rect>
+<rect x="693.6" y="315.6" width="16.9" height="0.5" fill="#647c8a"><title>2026-12-27 · Others: 2 XP</title></rect>
+<rect x="718.5" y="282.6" width="16.9" height="34.4" fill="#22d3ee"><title>2026-12-28 · C++: 1,495 XP</title></rect>
+<rect x="718.5" y="282.5" width="16.9" height="0.5" fill="#a78bfa"><title>2026-12-28 · Plain text: 6 XP</title></rect>
+<rect x="718.5" y="280.6" width="16.9" height="1.9" fill="#60a5fa"><title>2026-12-28 · Markdown: 82 XP</title></rect>
+<rect x="718.5" y="280.5" width="16.9" height="0.5" fill="#fb7185"><title>2026-12-28 · scminput: 6 XP</title></rect>
+<rect x="718.5" y="280.3" width="16.9" height="0.5" fill="#a3e635"><title>2026-12-28 · JSON: 6 XP</title></rect>
+<rect x="718.5" y="280.2" width="16.9" height="0.5" fill="#fb923c"><title>2026-12-28 · LaTeX: 3 XP</title></rect>
+<rect x="743.4" y="316.8" width="16.9" height="0.5" fill="#60a5fa"><title>2026-12-29 · Markdown: 10 XP</title></rect>
+<rect x="743.4" y="316.5" width="16.9" height="0.5" fill="#fb7185"><title>2026-12-29 · scminput: 10 XP</title></rect>
+<rect x="743.4" y="313.6" width="16.9" height="2.9" fill="#34d399"><title>2026-12-29 · Terminal (Zsh): 127 XP</title></rect>
+<rect x="743.4" y="313.2" width="16.9" height="0.5" fill="#a3e635"><title>2026-12-29 · JSON: 17 XP</title></rect>
+<rect x="743.4" y="313.2" width="16.9" height="0.5" fill="#647c8a"><title>2026-12-29 · Others: 3 XP</title></rect>
+<rect x="768.2" y="316.9" width="16.9" height="0.5" fill="#60a5fa"><title>2026-12-30 · Markdown: 5 XP</title></rect>
+<rect x="768.2" y="315.6" width="16.9" height="1.2" fill="#34d399"><title>2026-12-30 · Terminal (Zsh): 54 XP</title></rect>
+<rect x="768.2" y="315.6" width="16.9" height="0.5" fill="#647c8a"><title>2026-12-30 · Others: 1 XP</title></rect>
+<text x="80.4" y="333" text-anchor="middle" font-size="9.5" font-weight="600" fill="#8aa4b3">Dec 2</text>
+<text x="204.8" y="333" text-anchor="middle" font-size="9.5" font-weight="600" fill="#8aa4b3">Dec 7</text>
+<text x="329.1" y="333" text-anchor="middle" font-size="9.5" font-weight="600" fill="#8aa4b3">Dec 12</text>
+<text x="453.4" y="333" text-anchor="middle" font-size="9.5" font-weight="600" fill="#8aa4b3">Dec 17</text>
+<text x="577.8" y="333" text-anchor="middle" font-size="9.5" font-weight="600" fill="#8aa4b3">Dec 22</text>
+<text x="702.1" y="333" text-anchor="middle" font-size="9.5" font-weight="600" fill="#8aa4b3">Dec 27</text>
+<text x="801.6" y="333" text-anchor="middle" font-size="9.5" font-weight="600" fill="#8aa4b3">Dec 31</text>
 <circle cx="30.0" cy="349.5" r="4" fill="#22d3ee"/><text x="38.0" y="353.0" font-size="10.5" font-weight="500" fill="#dce9f0">C++</text>
 <circle cx="78.8" cy="349.5" r="4" fill="#a78bfa"/><text x="86.8" y="353.0" font-size="10.5" font-weight="500" fill="#dce9f0">Plain text</text>
 <circle cx="154.6" cy="349.5" r="4" fill="#60a5fa"/><text x="162.6" y="353.0" font-size="10.5" font-weight="500" fill="#dce9f0">Markdown</text>
