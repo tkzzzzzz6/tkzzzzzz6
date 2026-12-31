@@ -26,11 +26,11 @@ My name is **Ke Tan** (`tkzzzzzz6`). I'm a computer science student from Sichuan
 ### [Latest blog posts](https://tanke.asia/)
 
 <!--START_SECTION:blog-posts-->
--   2026-12-28 [牛客每日一题-小红的矩阵行走](https://tanke.asia/2026/12/28/2026-12-28-%E7%89%9B%E5%AE%A2%E6%AF%8F%E6%97%A5%E4%B8%80%E9%A2%98-%E5%B0%8F%E7%BA%A2%E7%9A%84%E7%9F%A9%E9%98%B5%E8%A1%8C%E8%B5%B0/)
 -   2026-12-15 [用 Three.js 搭建一个海洋与船舶交互系统](https://tanke.asia/2026/12/15/2026-12-15-%E6%B5%B7%E6%B4%8B%E8%88%B9%E8%88%B6%E4%BA%A4%E4%BA%92%E7%B3%BB%E7%BB%9F/)
 -   2026-12-10 [MMD 与 Ray-MMD 入门：安装、黑模排查与视频导出](https://tanke.asia/2026/12/10/2026-12-10-MMD%E4%B8%8ERay-MMD%E5%85%A5%E9%97%A8%E6%95%99%E7%A8%8B/)
 -   2026-11-26 [FlowAlign 论文阅读：免反演图像编辑，如何改对内容又保住原图？](https://tanke.asia/2026/11/26/2026-11-26-%E8%AE%BA%E6%96%87%E9%98%85%E8%AF%BB-FlowAlign/)
 -   2026-11-08 [Colab 与 VS Code Remote SSH：常用命令与配置示例](https://tanke.asia/2026/11/08/2026-11-08-Colab%20%E4%B8%8E%20VS%20Code%20Remote%20SSH%EF%BC%9A%E5%B8%B8%E7%94%A8%E5%91%BD%E4%BB%A4%E4%B8%8E%E9%85%8D%E7%BD%AE%E7%A4%BA%E4%BE%8B/)
+-   2026-11-03 [Tailscale 多设备组网与 SSH 远程访问配置记录](https://tanke.asia/2026/11/03/2026-11-03-Tailscale%20%E5%A4%9A%E8%AE%BE%E5%A4%87%E7%BB%84%E7%BD%91%E4%B8%8E%20SSH%20%E8%BF%9C%E7%A8%8B%E8%AE%BF%E9%97%AE%E9%85%8D%E7%BD%AE%E8%AE%B0%E5%BD%95/)
 <!--END_SECTION:blog-posts-->
 
 ---

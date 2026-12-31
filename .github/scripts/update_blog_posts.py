@@ -11,14 +11,37 @@ END_MARKER = "<!--END_SECTION:blog-posts-->"
 ATOM_NS = {"atom": "http://www.w3.org/2005/Atom"}
 CST = timezone(timedelta(hours=8))
 MAX_POSTS = 5
+EXCLUDED_TERMS = {
+    "算法蒟蒻的成长记录",
+    "题解",
+    "牛客",
+    "LeetCode",
+    "Codeforces",
+    "AtCoder",
+    "AcWing",
+    "洛谷",
+}
+EXCLUDED_TITLE_RE = re.compile(r"每日一题|刷题笔记|题解")
+
+
+def is_solution_post(entry: ET.Element, title: str) -> bool:
+    for cat_el in entry.findall("atom:category", ATOM_NS):
+        term = (cat_el.attrib.get("term") or "").strip()
+        if term in EXCLUDED_TERMS:
+            return True
+    return bool(EXCLUDED_TITLE_RE.search(title))
 
 
 def parse_posts(feed_path: Path, limit: int = MAX_POSTS) -> list[str]:
     root = ET.parse(feed_path).getroot()
     lines: list[str] = []
-    for entry in root.findall("atom:entry", ATOM_NS)[:limit]:
+    for entry in root.findall("atom:entry", ATOM_NS):
+        if len(lines) >= limit:
+            break
         title_el = entry.find("atom:title", ATOM_NS)
         title = (title_el.text or "").strip() if title_el is not None else ""
+        if is_solution_post(entry, title):
+            continue
 
         link = ""
         for link_el in entry.findall("atom:link", ATOM_NS):
